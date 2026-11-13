@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/dhruvitdiyora/pennywise-card-data/schema/card.schema.json",
+  "title": "Card",
+  "description": "One credit card product in a form a reward engine can evaluate per transaction. Money is in `currency` (the card's billing currency).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "country", "name", "issuer", "currency", "status", "reward", "source", "verifiedOn", "confidence"],
+  "properties": {
+    "id": { "$ref": "#/$defs/slug" },
+    "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+    "name": { "type": "string", "minLength": 1 },
+    "issuer": { "$ref": "#/$defs/slug" },
+    "networks": { "type": "array", "items": { "enum": ["visa", "mastercard", "rupay", "amex", "diners", "discover", "jcb", "unionpay"] }, "uniqueItems": true },
+    "status": { "enum": ["active", "invite-only", "on-hold", "discontinued"] },
+    "tier": { "type": ["string", "null"] },
+    "coBrand": { "type": ["string", "null"], "description": "Partner brand for co-branded cards, e.g. Flipkart." },
+    "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "fees": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "joining": { "type": ["number", "null"], "minimum": 0 },
+        "annual": { "type": ["number", "null"], "minimum": 0 },
+        "forexMarkupPct": { "type": ["number", "null"], "minimum": 0 },
+        "taxApplicable": { "type": "boolean" }
+      }
+    },
+    "reward": { "$ref": "#/$defs/reward" },
+    "spendGoals": { "type": "array", "items": { "$ref": "#/$defs/spendGoal" } },
+    "validFrom": { "type": ["string", "null"], "format": "date" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url"],
+      "properties": {
+        "url": { "type": "string", "pattern": "^https://" },
+        "retrievedOn": { "type": ["string", "null"] },
+        "type": { "type": ["string", "null"] }
+      }
+    },
+    "verifiedOn": { "type": "string", "format": "date" },
+    "confidence": { "enum": ["high", "medium", "low"] },
+    "needsReview": { "type": "boolean", "description": "True when some terms exist only as free text (see reward.notes) and were not turned into rules." },
+    "origin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dataset": { "type": "string" },
+        "path": { "type": "string" },
+        "commit": { "type": "string" },
+        "overridden": { "type": "boolean" }
+      }
+    }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "period": {
+      "enum": ["TRANSACTION", "STATEMENT_CYCLE", "CALENDAR_MONTH", "CALENDAR_QUARTER", "CARD_QUARTER", "CALENDAR_YEAR", "CARD_YEAR", "FIRST_CARD_YEAR"],
+      "description": "CARD_* periods start on the card's anniversary date; STATEMENT_CYCLE ends on the statement day."
+    },
+    "category": {
+      "enum": ["online", "dining", "groceries", "travel", "fuel", "utilities", "entertainment", "international", "insurance", "rent", "education", "government", "wallet-loads", "emi", "jewellery", "cash-advance", "gift-cards", "other"]
+    },
+    "channel": {
+      "enum": ["ANY", "ONLINE", "OFFLINE", "CONTACTLESS", "UPI"],
+      "description": "How the payment was made. ONLINE = card-not-present, OFFLINE = card-present (POS)."
+    },
+    "earn": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["units", "perAmount"],
+      "description": "`units` reward units for every `perAmount` of spend (2 points per 100, 5 cashback per 100 = 5%).",
+      "properties": {
+        "units": { "type": "number", "minimum": 0 },
+        "perAmount": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "match": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "All present conditions must hold. An empty object matches everything.",
+      "properties": {
+        "categories": { "type": "array", "items": { "$ref": "#/$defs/category" } },
+        "merchants": { "type": "array", "items": { "type": "string" }, "description": "Lower-case merchant name tokens." },
+        "mcc": { "type": "array", "items": { "type": "string", "pattern": "^[0-9]{4}$" } },
+        "channels": { "type": "array", "items": { "$ref": "#/$defs/channel" } },
+        "upiApp": { "type": ["string", "null"], "description": "UPI app the payment must go through, e.g. super.money. Not detectable from SMS: the app asks the user." },
+        "minTxn": { "type": ["number", "null"], "minimum": 0 },
+        "maxTxn": { "type": ["number", "null"], "minimum": 0 }
+      }
+    },
+    "slab": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["percent"],
+      "description": "Marginal slab on the period's qualifying spend.",
+      "properties": {
+        "uptoSpend": { "type": ["number", "null"], "minimum": 0 },
+        "percent": { "type": "number", "minimum": 0 },
+        "maxValue": { "type": ["number", "null"], "minimum": 0 }
+      }
+    },
+    "tier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "earn", "match"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "label": { "type": "string" },
+        "earn": { "$ref": "#/$defs/earn" },
+        "match": { "$ref": "#/$defs/match" },
+        "capBuckets": { "type": "array", "items": { "$ref": "#/$defs/slug" } },
+        "slabs": { "type": "array", "items": { "$ref": "#/$defs/slab" } },
+        "slabPeriod": { "$ref": "#/$defs/period" },
+        "overflow": {
+          "enum": ["NEXT_TIER", "NONE"],
+          "description": "What happens to spend once this tier's caps are full: fall through to the next matching tier, or earn nothing (e.g. SBI Cashback online spend)."
+        },
+        "notes": { "type": ["string", "null"] }
+      }
+    },
+    "capBucket": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "limit", "unit", "period"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "label": { "type": ["string", "null"] },
+        "limit": { "type": "number", "minimum": 0 },
+        "unit": { "enum": ["REWARD", "SPEND"], "description": "REWARD = limit in reward units; SPEND = limit on qualifying spend." },
+        "period": { "$ref": "#/$defs/period" }
+      }
+    },
+    "reward": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit", "unitValue", "tiers"],
+      "properties": {
+        "unit": { "enum": ["CASHBACK", "POINTS", "MILES"] },
+        "unitName": { "type": ["string", "null"] },
+        "unitValue": { "type": "number", "minimum": 0, "description": "Value of one unit in the card currency (best redemption)." },
+        "unitValueRealized": { "type": ["number", "null"], "minimum": 0, "description": "Typical realised value of one unit." },
+        "rounding": { "enum": ["FLOOR_PER_BLOCK", "ROUND_PER_TRANSACTION", "EXACT"] },
+        "tiers": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/tier" }, "description": "Evaluated in order; the first match wins. The last tier should be the base tier with an empty match." },
+        "capBuckets": { "type": "array", "items": { "$ref": "#/$defs/capBucket" } },
+        "exclusions": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "categories": { "type": "array", "items": { "$ref": "#/$defs/category" } },
+            "mcc": { "type": "array", "items": { "type": "string", "pattern": "^[0-9]{4}$" } },
+            "keywords": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "calculator": { "type": ["string", "null"], "description": "Name of a code-level calculator for rules this schema cannot express." },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "spendGoal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "target", "period"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "kind": { "enum": ["FEE_WAIVER", "MILESTONE"] },
+        "target": { "type": "number", "minimum": 0, "description": "Qualifying spend needed in the period." },
+        "period": { "$ref": "#/$defs/period" },
+        "benefit": { "type": ["string", "null"] },
+        "value": { "type": ["number", "null"], "minimum": 0 },
+        "repeatable": { "type": "boolean" }
+      }
+    }
+  }
+}

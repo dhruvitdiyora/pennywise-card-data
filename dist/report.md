@@ -1,0 +1,142 @@
+# Build report (India)
+
+- Cards: **321** from 25 issuers (upstream commit `663b5b1b`)
+- With at least one machine-readable cap: 115
+- With spend goals (fee waiver / milestones): 213
+- Overridden or hand-authored here: 3
+- Need review (terms only in free-text notes): 132
+
+## Needs review
+
+- `amex-mrcc` American Express Membership Rewards Credit Card
+- `amex-smartearn` American Express SmartEarn Credit Card
+- `au-altura-plus` AU Bank Altura Plus Credit Card
+- `au-cheq` AU Bank CheQ AU Credit Card
+- `au-kosmo` AU Bank Kosmo Credit Card
+- `au-lit` AU Bank LIT Credit Card
+- `au-spont` AU Bank Spont Credit Card
+- `au-tejas` AU Bank Tejas Credit Card
+- `au-xcite-ace` AU Bank Xcite Ace Credit Card
+- `axis-airtel` Airtel Axis Bank Credit Card
+- `axis-ace` Axis Bank ACE Credit Card
+- `axis-burgundy-private` Axis Bank Burgundy Private Credit Card
+- `axis-freecharge` Axis Bank FreeCharge Credit Card
+- `axis-freecharge-plus` Axis Bank FreeCharge Plus Credit Card
+- `axis-horizon` Axis Bank Horizon Credit Card
+- `axis-kwik` Axis Bank Kwik Credit Card
+- `axis-magnus` Axis Bank Magnus Credit Card
+- `axis-rupay` Axis Bank RuPay Credit Card
+- `axis-shoppers-stop` Axis Bank Shoppers Stop Credit Card
+- `axis-supermoney-rupay` Axis Bank SuperMoney RuPay Credit Card
+- `axis-fibe` Fibe Axis Bank Credit Card
+- `axis-flipkart` Flipkart Axis Bank Credit Card
+- `axis-flipkart-super-elite` Flipkart Axis Bank Super Elite Credit Card
+- `axis-google-pay-flex` Google Pay Flex Axis Bank Credit Card
+- `axis-indigo-premium` IndiGo Axis Bank Premium Credit Card
+- `axis-samsung-infinite` Samsung Axis Bank Infinite Credit Card
+- `axis-samsung-signature` Samsung Axis Bank Signature Credit Card
+- `axis-spicejet-voyage-black` SpiceJet Axis Bank Voyage Black Credit Card
+- `axis-spicejet-voyage` SpiceJet Axis Bank Voyage Credit Card
+- `bob-cashback` BOBCARD Cashback Credit Card
+- `bob-etihad-guest-premium` BOBCARD Etihad Guest Premium Credit Card
+- `bob-scapia` BOBCARD Scapia Credit Card
+- `bob-tiara` BOBCARD Tiara Credit Card
+- `equitas-powermiles` Equitas PowerMiles Credit Card
+- `equitas-selfe` Equitas Selfe Credit Card
+- `federal-scapia` Scapia Federal Bank Credit Card
+- `hdfc-freedom` HDFC Bank Freedom Credit Card
+- `hdfc-upi-rupay` HDFC Bank UPI RuPay Credit Card
+- `hdfc-irctc-hdfc` IRCTC HDFC Bank Credit Card
+- `hdfc-phonepe-ultimo` PhonePe HDFC Bank Ultimo Credit Card
+- `hdfc-pine-labs-pro` Pine Labs HDFC Bank Pro Credit Card
+- `hdfc-shoppers-stop` Shoppers Stop HDFC Bank Credit Card
+- `hdfc-tata-neu-infinity` Tata Neu Infinity HDFC Bank Credit Card
+- `hsbc-rupay-cashback` HSBC RuPay Cashback Credit Card
+- `hsbc-taj` HSBC Taj Credit Card
+- `hsbc-visa-platinum` HSBC Visa Platinum Credit Card
+- `icici-adani-one-platinum` Adani One ICICI Bank Platinum Credit Card
+- `icici-adani-one-signature` Adani One ICICI Bank Signature Credit Card
+- `icici-amazon-pay` Amazon Pay ICICI Bank Credit Card
+- `icici-csk` Chennai Super Kings ICICI Bank Credit Card
+- `icici-emirates-emeralde` Emirates Skywards ICICI Bank Emeralde Credit Card
+- `icici-emirates-rubyx` Emirates Skywards ICICI Bank Rubyx Credit Card
+- `icici-emirates-sapphiro` Emirates Skywards ICICI Bank Sapphiro Credit Card
+- `icici-emeralde` ICICI Bank Emeralde Credit Card
+- `icici-emeralde-private-metal` ICICI Bank Emeralde Private Metal Credit Card
+- `icici-parakram` ICICI Bank Parakram Credit Card
+- `icici-parakram-select` ICICI Bank Parakram Select Credit Card
+- `icici-sapphiro` ICICI Bank Sapphiro Credit Card
+- `icici-mmt` MakeMyTrip ICICI Bank Credit Card
+- `idfc-first-hello-cashback` IDFC FIRST Hello Cashback Credit Card
+- `idfc-first-mayura` IDFC FIRST Mayura Credit Card
+- `indusind-cred` CRED IndusInd Bank RuPay Credit Card
+- `indusind-crest` IndusInd Bank Crest Credit Card
+- `indusind-duo` IndusInd Bank Duo Card
+- `indusind-iconia` IndusInd Bank Iconia Credit Card
+- `indusind-legend` IndusInd Bank Legend Credit Card
+- `indusind-nexxt` IndusInd Bank Nexxt Credit Card
+- `indusind-pioneer-heritage` IndusInd Bank Pioneer Heritage Credit Card
+- `indusind-pioneer-legacy` IndusInd Bank Pioneer Legacy Credit Card
+- `indusind-pioneer-private` IndusInd Bank Pioneer Private Credit Card
+- `indusind-platinum` IndusInd Bank Platinum Credit Card
+- `indusind-poonawalla-platinum-rupay` IndusInd Bank Poonawalla Platinum RuPay Credit Card
+- `indusind-samman` IndusInd Bank Samman RuPay Credit Card
+- `kotak-indigo` IndiGo Kotak Credit Card
+- `kotak-811-dreamdifferent` Kotak 811
+- `kotak-cashback-plus` Kotak Cashback+ Credit Card
+- `kotak-cashback-plus-prime` Kotak Cashback+ Prime Credit Card
+- `kotak-wealth-management-infinite` Kotak Infinite Credit Card
+- `kotak-league-platinum` Kotak League Platinum Credit Card
+- `kotak-upi-rupay` Kotak UPI RuPay Credit Card
+- `kotak-white` Kotak White Credit Card
+- `kotak-zen-signature` Kotak Zen Credit Card
+- `kotak-pvr-inox` PVR INOX Kotak Credit Card
+- `onecard-metal` OneCard Metal Credit Card
+- `rbl-cookies` RBL Bank Cookies Credit Card
+- `sbi-air-india-signature` Air India SBI Signature Card
+- `sbi-apollo` Apollo SBI Card
+- `sbi-aurum` Aurum SBI Card
+- `sbi-bpcl` BPCL SBI Card
+- `sbi-doctors` Doctor's SBI Card
+- `sbi-doctors-ima` Doctor's SBI Card (IMA)
+- `sbi-irctc-premier` IRCTC SBI Card Premier
+- `sbi-irctc-platinum` IRCTC SBI Platinum Card
+- `sbi-indigo-elite` IndiGo SBI Card ELITE
+- `sbi-krisflyer-apex` KrisFlyer SBI Card APEX
+- `sbi-landmark-select` Landmark Rewards SBI Card SELECT
+- `sbi-landmark` Landmark SBI Card
+- `sbi-paytm` Paytm SBI Card
+- `sbi-paytm-select` Paytm SBI Card SELECT
+- `sbi-phonepe-purple` PhonePe SBI Card Purple
+- `sbi-phonepe-select-black` PhonePe SBI Card SELECT Black
+- `sbi-reliance-prime` Reliance SBI Card PRIME
+- `sbi-prime` SBI Card PRIME
+- `sbi-prime-advantage` SBI Card PRIME Advantage
+- `sbi-prime-business` SBI Card PRIME Business
+- `sbi-unnati` SBI Unnati Credit Card
+- `sbi-tata-neu-infinity` Tata Neu Infinity SBI Card
+- `sbi-tata-neu-plus` Tata Neu Plus SBI Card
+- `sbi-titan` Titan SBI Card
+- `standard-chartered-digismart` Standard Chartered DigiSmart Credit Card
+- `standard-chartered-manhattan` Standard Chartered Manhattan Credit Card
+- `standard-chartered-priority-visa-infinite` Standard Chartered Priority Banking Visa Infinite Credit Card
+- `standard-chartered-smart` Standard Chartered Smart Credit Card
+- `standard-chartered-super-value-titanium` Standard Chartered Super Value Titanium Credit Card
+- `yes-ai-inside` YES Bank AI Inside Credit Card
+- `yes-ai-inside-rupay` YES Bank AI Inside RuPay Credit Card
+- `yes-anq-phi` YES Bank Anq Phi Credit Card
+- `yes-byoc` YES Bank BYOC (Build Your Own Card) Credit Card
+- `yes-elite-plus` YES Bank ELITE+ Credit Card
+- `yes-emi` YES Bank EMI Credit Card
+- `yes-freo` YES Bank Freo Credit Card
+- `yes-klick` YES Bank Klick Credit Card
+- `yes-paisabazaar` YES Bank Paisabazaar PaisaSave Credit Card
+- `yes-paisabazaar-rupay` YES Bank Paisabazaar PaisaSave RuPay Credit Card
+- `yes-prosperity-cashback` YES Bank Prosperity Cashback Credit Card
+- `yes-prosperity-cashback-plus` YES Bank Prosperity Cashback Plus Credit Card
+- `yes-prosperity-rewards` YES Bank Prosperity Rewards Credit Card
+- `yes-reserv` YES Bank Reserv Credit Card
+- `yes-uni` YES Bank Uni Credit Card
+- `yes-uni-rupay` YES Bank Uni RuPay Credit Card
+- `yes-first-preferred` YES Bank YES FIRST Preferred Credit Card
+- `yes-private` YES Bank YES Private Credit Card

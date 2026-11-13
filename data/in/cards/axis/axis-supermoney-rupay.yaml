@@ -1,0 +1,55 @@
+# Not in the upstream dataset. Sources disagree on the cap (some say the ₹500
+# per statement cap was removed from 2026-01-01) and on whether the 3% tier is
+# further limited by what other spends earned. Kept at low confidence until
+# checked against Axis's MITC.
+id: axis-supermoney-rupay
+country: IN
+name: Axis Bank SuperMoney RuPay Credit Card
+issuer: axis
+networks: [rupay]
+status: active
+tier: entry
+coBrand: super.money
+currency: INR
+fees:
+  joining: 0
+  annual: 0
+  taxApplicable: true
+reward:
+  unit: CASHBACK
+  unitName: Cashback
+  unitValue: 1
+  rounding: EXACT
+  tiers:
+    - id: upi-scan-pay
+      label: UPI Scan & Pay via super.money (3%)
+      earn: { units: 3, perAmount: 100 }
+      match:
+        channels: [UPI]
+        upiApp: super.money
+        minTxn: 100
+      capBuckets: [total]
+    - id: base
+      label: Everything else (1%)
+      earn: { units: 1, perAmount: 100 }
+      match: {}
+      capBuckets: [total]
+  capBuckets:
+    - id: total
+      label: Cashback cap
+      limit: 500
+      unit: REWARD
+      period: STATEMENT_CYCLE
+  exclusions:
+    categories: [fuel, jewellery, cash-advance, wallet-loads, insurance, education, government, rent, emi]
+  notes:
+    - "Some sources say the ₹500 per statement cap was removed from 2026-01-01; others still list it."
+    - "One listing says 3% earnings are limited by cashback earned on other spends in the same statement."
+validFrom: 2025-05-23
+source:
+  url: https://www.business-standard.com/finance/personal-finance/no-annual-fee-3-cashback-axis-bank-super-money-rupay-credit-card-is-here-125052300335_1.html
+  retrievedOn: 2026-11-11
+  type: press
+verifiedOn: 2026-11-11
+confidence: low
+needsReview: true

@@ -1,0 +1,26 @@
+# Upstream can only scope tiers by category, but SBI Cashback is scoped by
+# channel: 5% on online (card-not-present) spend, 1% on offline spend only, and
+# online spend past its cap earns nothing. Upstream notes (docs/TODO.md E17)
+# describe exactly this gap.
+reward:
+  tiers:
+    - id: online-spend
+      label: Online (5%)
+      match:
+        _replace: true
+        channels: [ONLINE]
+      capBuckets: [online-spend-cap, total]
+      overflow: NONE
+    - id: base
+      label: Offline (1%)
+      match:
+        _replace: true
+        channels: [OFFLINE]
+      capBuckets: [base-cap, total]
+  capBuckets:
+    - id: total
+      label: Overall cap
+      limit: 4000
+      unit: REWARD
+      period: STATEMENT_CYCLE
+needsReview: false

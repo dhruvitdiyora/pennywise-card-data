@@ -1,0 +1,26 @@
+# Upstream notes: rising marginal slabs on net online (card-not-present) spend
+# per statement month, capped at 4,000; the 0.75% base applies only to offline
+# spend or travel, so online spend past the cap earns nothing. Split the base
+# into a travel tier and an offline base, since match conditions are ANDed.
+reward:
+  tiers:
+    - id: online-spends
+      label: Online (2% / 5% / 7% slabs)
+      match:
+        _replace: true
+        channels: [ONLINE]
+      slabPeriod: STATEMENT_CYCLE
+      overflow: NONE
+    - id: travel
+      label: Travel (0.75%)
+      earn: { units: 0.75, perAmount: 100 }
+      match: { categories: [travel] }
+    - id: base
+      label: Offline (0.75%)
+      match:
+        _replace: true
+        channels: [OFFLINE]
+  capBuckets:
+    - id: online-spends-cap
+      period: STATEMENT_CYCLE
+needsReview: false
