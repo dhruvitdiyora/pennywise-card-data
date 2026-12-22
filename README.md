@@ -4,13 +4,13 @@ An open dataset of credit cards, shaped so an app can **evaluate every
 transaction**: which reward tier it hits, what it earns, how much of each cap
 is left, and how close the card is to its fee waiver and milestones.
 
-It was built for card tracking in PennyWise, an on-device expense tracker,
+It was built for card tracking in Kharcha Paani, an on-device expense tracker,
 but any app can use it. It holds only public product terms, never anyone's
 personal or card data.
 
 | Market | Cards | Issuers | File |
 |---|---|---|---|
-| India | 321 | 25 | [`dist/in.json`](dist/in.json) (min: `dist/in.min.json`) |
+| India | 322 | 25 | [`dist/in.json`](dist/in.json) (min: `dist/in.min.json`) |
 
 See [`dist/report.md`](dist/report.md) for coverage and the cards that still
 need review.
@@ -30,7 +30,8 @@ over. It is written for comparing cards, though, and a tracker needs more:
 | "Overflow earns nothing" (SBI / Axis Cashback) | free text | ✓ `overflow: NONE` |
 | Marginal slabs | ✓ | ✓ |
 | Fee waiver and milestones as targets | ✓ | ✓ as spend goals with a period |
-| Cards it lacks (e.g. Axis SuperMoney) | – | ✓ |
+| Announced changes with their start date | – | ✓ `changes` |
+| Cards it lacks (e.g. Axis SuperMoney, Eternal SBI) | – | ✓ |
 
 Fixes that belong upstream should be sent upstream too.
 
@@ -67,9 +68,52 @@ Fixes that belong upstream should be sent upstream too.
   periods start on the cardholder's anniversary date, which the app asks for.
 - **Upstream "monthly" caps** become `CALENDAR_MONTH`. Many issuers mean
   statement month; apps should let the user switch.
+- **`limitFromTiers`** on a cap bucket: the cap is what those tiers earned in
+  the same window, or `limit` when that is higher (Axis SuperMoney's 3%).
+- **`exclusions` on a spend goal** are spends that don't count towards that goal,
+  on top of the reward exclusions.
+- **`slabs`** replace a tier's `earn`: `percent` is reward units per 100 of the
+  period's spend inside the slab (12 points per ₹200 is `6`).
 - **`needsReview`** marks cards with terms that exist only as text in
   `reward.notes`. Show those notes, and treat estimates as approximate.
 - Full schema: [`schema/card.schema.json`](schema/card.schema.json).
+
+## Using it in your app
+
+Take `dist/in.min.json`. It is one self-contained file, needs no merging, and is
+free to use under the MIT licence (keep the [NOTICE](NOTICE)).
+
+**Always work out the terms for a day.** The top-level terms apply before the
+first entry in `changes`. Each entry up to that day replaces the blocks it holds
+(`fees`, `reward`, `spendGoals`):
+
+```js
+function termsOn(card, day /* "2027-01-15" */) {
+  const terms = { fees: card.fees, reward: card.reward, spendGoals: card.spendGoals ?? [] };
+  for (const c of card.changes ?? []) {
+    if (c.effectiveFrom > day) break;            // oldest first
+    for (const k of ["fees", "reward", "spendGoals"]) if (c[k]) terms[k] = c[k];
+  }
+  return terms;
+}
+```
+
+Use the day of the transaction, so a December spend keeps December's rate. Entries
+after today are announced changes: show their `summary` to warn the cardholder.
+
+To score a spend:
+
+1. Earns nothing if its category, MCC or a keyword is in `reward.exclusions`.
+2. Take the first tier whose `match` conditions all hold.
+3. Earn `units` per `perAmount`, rounded as `rounding` says (or by `slabs`).
+4. Cut that to what is left in each of the tier's cap buckets. The spend past the
+   cap goes to the next matching tier, or earns nothing with `overflow: "NONE"`.
+5. Multiply by `unitValue` for a money value.
+
+`status: "upcoming"` cards have published terms but open on `launchDate`. New
+optional keys and enum values can appear at any time, so ignore what you don't
+know; `schemaVersion` goes up only when an existing key changes meaning.
+`verifiedOn`, `confidence` and `source` say how far to trust a card.
 
 ## Layout
 
@@ -77,8 +121,12 @@ Fixes that belong upstream should be sent upstream too.
 upstream.lock.json            pinned credit_cards_india commit
 data/in/overrides/<id>.yaml   patches on upstream cards (merged by id)
 data/in/cards/<issuer>/*.yaml cards upstream doesn't have
+data/in/leads.yaml            reported, not confirmed; never in dist/
 schema/card.schema.json       JSON Schema for one card
 scripts/build.py              import + merge + validate -> dist/
+scripts/due.py                what to check next
+scripts/pdftext.py            prints the text of an issuer PDF
+docs/weekly-check.md          how the terms are kept current
 dist/                         generated, committed
 ```
 

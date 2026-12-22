@@ -1,0 +1,11 @@
+# Kotak's MITC (December 2026): one ₹300 ticket per ₹10,000 in a billing cycle.
+spendGoals:
+  - { id: milestone-1, period: STATEMENT_CYCLE }
+changes:
+  - effectiveFrom: 2026-12-20
+    summary: "Utility, education, wallet, rent, gaming and railway spends no longer count towards movie tickets."
+    confidence: high
+    source: { url: "https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf", retrievedOn: 2026-12-22, type: issuer-mitc }
+    patch:
+      spendGoals:
+        - { id: milestone-1, exclusions: { categories: [utilities, education, wallet-loads, rent], keywords: [irctc, indian railways] } }

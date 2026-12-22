@@ -1,0 +1,39 @@
+# From IndusInd's product page (2026-12-22), read as a summary, so medium
+# confidence. Rates there are per ₹200. The 6 and 3 Avios for the cardholder's
+# preferred destination depend on a personal choice, so foreign spend uses 3.
+reward:
+  tiers:
+    - { id: international-spend, _delete: true }
+    - id: airline-direct
+      label: Qatar Airways and British Airways
+      earn: { units: 5, perAmount: 200 }
+      match: { merchants: [qatar airways, british airways] }
+    - id: utility-government-education-insurance
+      label: Utility, government, education and insurance
+      earn: { units: 1, perAmount: 200 }
+      match: { categories: [utilities, government, education, insurance] }
+    - id: base
+      earn: { units: 3, perAmount: 200 }
+  exclusions:
+    categories: [fuel, wallet-loads, rent, emi]
+  notes:
+    - "In-store spends at your chosen preferred destination earn 6 Avios per ₹200."
+    - "Avios are earned only up to the credit limit in each statement cycle."
+spendGoals:
+  - { id: milestone-8l, kind: MILESTONE, target: 800000, period: CARD_YEAR, benefit: "18,000 bonus Avios", repeatable: true }
+  - { id: milestone-16l, kind: MILESTONE, target: 1600000, period: CARD_YEAR, benefit: "Another 18,000 bonus Avios", repeatable: true }
+source: { retrievedOn: 2026-12-22 }
+verifiedOn: 2026-12-22
+confidence: medium
+needsReview: true
+changes:
+  - effectiveFrom: 2027-01-01
+    summary: "A new milestone gives 6,000 Avios at ₹4 lakh, from your next card year. Meet and greet ends."
+    confidence: medium
+    source:
+      url: https://www.indusind.bank.in/in/en/personal/cards/credit-card/avios-visa-infinite-credit-card.html
+      retrievedOn: 2026-12-22
+      type: issuer-page
+    patch:
+      spendGoals:
+        - { id: milestone-4l, kind: MILESTONE, target: 400000, period: CARD_YEAR, benefit: "6,000 bonus Avios (from your next card year)", repeatable: true }

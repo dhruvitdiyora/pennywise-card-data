@@ -1,0 +1,50 @@
+# Current terms: upstream stored Travel EDGE's 5X as 5 points per ₹200; Axis
+# pays 60 (5 x 12). 35 points per ₹200 above ₹1.5 lakh a month is a slab here:
+# a slab's percent is points per ₹100, so 12 per ₹200 is 6 and 35 is 17.5.
+# Changes: Axis's "Important updates to your MAGNUS Credit Card", read in full.
+reward:
+  tiers:
+    - id: travel-edge-portal
+      label: Travel EDGE (60 points per ₹200)
+      earn: { units: 60, perAmount: 200 }
+      match: { merchants: [edge travel, travel edge, traveledge] }
+    - id: base
+      label: Everything else
+      slabs:
+        - { uptoSpend: 150000, percent: 6 }
+        - { percent: 17.5 }
+      slabPeriod: CALENDAR_MONTH
+      notes: "12 points per ₹200, and 35 per ₹200 on spend above ₹1.5 lakh in a calendar month."
+  notes:
+    - "The higher rate above ₹1.5 lakh stops at your credit limit plus ₹1.5 lakh a month, then 12 per ₹200. The limit is yours alone, so it is not in these rules."
+    - "Transfer to airline partners capped at 5,00,000 EDGE points per year."
+changes:
+  - effectiveFrom: 2027-01-01
+    summary: "Above ₹1.5 lakh a month you earn 24 points per ₹200 instead of 35, with at most 20,000 extra points a month. Travel EDGE's 5X covers ₹50,000 of bookings a month."
+    confidence: high
+    source: &notice
+      url: https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-revision-of-magnus-credit-card.pdf
+      retrievedOn: 2026-12-22
+      type: issuer-tnc
+    patch:
+      reward:
+        tiers:
+          - id: base
+            slabs:
+              - { uptoSpend: 150000, percent: 6 }
+              # 12 base + 12 extra per ₹200; the 20,000 extra points run out after ₹3,33,333.
+              - { uptoSpend: 483333.33, percent: 12 }
+              - { percent: 6 }
+            notes: "12 points per ₹200, and 24 per ₹200 on spend above ₹1.5 lakh in a calendar month until the extra 12 reach 20,000 points."
+        capBuckets:
+          - id: travel-edge-portal-cap
+            limit: 50000
+  - effectiveFrom: 2027-07-01
+    summary: "The annual fee becomes ₹15,000. Spending no longer waives it; a ₹30 lakh relationship value with Axis for 9 of 12 months does."
+    confidence: high
+    source: *notice
+    patch:
+      fees: { annual: 15000 }
+      spendGoals:
+        - id: fee-waiver
+          _delete: true

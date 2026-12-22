@@ -1,0 +1,4 @@
+# A Uni Coin is worth ₹0.01, so the 5% on Uni Store vouchers is 500 coins per ₹100. Upstream wrote 5.
+reward:
+  tiers:
+    - { id: uni-store-vouchers, earn: { units: 500, perAmount: 100 } }

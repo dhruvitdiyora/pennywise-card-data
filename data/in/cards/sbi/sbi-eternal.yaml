@@ -1,0 +1,57 @@
+# Launched October 2026. Cashback, caps, minimum, rounding and exclusions are from
+# SBI Card's own booklet. The booklet has no fee table: ₹499 and the ₹2 lakh waiver
+# are from two reviews, so confidence is medium until SBI's page is read.
+id: sbi-eternal
+country: IN
+name: Eternal SBI Card
+issuer: sbi
+networks: [mastercard, rupay]
+status: active
+tier: entry
+coBrand: Eternal (Zomato, Blinkit, District)
+currency: INR
+fees: { joining: 499, annual: 499, forexMarkupPct: 3.5, taxApplicable: true }
+reward:
+  unit: CASHBACK
+  unitName: Cashback
+  unitValue: 1
+  rounding: FLOOR_PER_BLOCK
+  tiers:
+    - id: preferred-partners
+      label: Apollo, Uber and Urban Company (5%)
+      earn: { units: 5, perAmount: 100 }
+      match: { merchants: [apollo, uber, urban company, urbancompany], minTxn: 100 }
+      capBuckets: [partners-cap]
+      overflow: NONE
+    - id: ixigo
+      label: ixigo (1%, after a 4% discount at checkout)
+      earn: { units: 1, perAmount: 100 }
+      match: { merchants: [ixigo], minTxn: 100 }
+      capBuckets: [partners-cap]
+      overflow: NONE
+    - id: eternal-apps
+      label: Zomato, Blinkit and District (discount at checkout)
+      earn: { units: 0, perAmount: 100 }
+      match: { merchants: [zomato, blinkit, district] }
+      notes: "10% off on Zomato, District and Blinkit beauty and electronics, 5% off on the rest of Blinkit, up to ₹2,000 a calendar month together. It comes off the price, so the amount charged earns no cashback."
+    - id: base
+      label: Everything else (1%)
+      earn: { units: 1, perAmount: 100 }
+      match: { minTxn: 100 }
+      capBuckets: [base-cap]
+  capBuckets:
+    - { id: partners-cap, label: Partner cap, limit: 1000, unit: REWARD, period: STATEMENT_CYCLE }
+    - { id: base-cap, label: 1% cap, limit: 500, unit: REWARD, period: STATEMENT_CYCLE }
+  exclusions:
+    categories: [fuel, rent, insurance, jewellery, education, utilities, emi, gift-cards, cash-advance, government, wallet-loads]
+    mcc: ["7311", "4900", "4215", "4814", "5094", "5944", "6513", "5172", "5541", "5542", "5983", "6540", "6541", "9399", "9311", "5816", "7993", "7994", "5965", "6300", "5942", "8211", "8220", "8299", "7399", "5051", "7631", "7349", "4225", "5962", "5963", "5964", "5966", "5968", "5969", "5111", "5192", "5943", "5947", "8241", "8244", "8249", "8351"]
+spendGoals:
+  - { id: fee-waiver, kind: FEE_WAIVER, target: 200000, period: CARD_YEAR, benefit: Annual fee waived, value: 499, repeatable: true }
+validFrom: 2026-10-15
+source:
+  url: https://www.sbicard.com/sbi-card-en/assets/docs/pdf/eternal-sbi-card/Eternal-SBI-Card-T-and-C-Booklet.pdf
+  retrievedOn: 2026-12-22
+  type: issuer-tnc
+verifiedOn: 2026-12-22
+confidence: medium
+needsReview: false

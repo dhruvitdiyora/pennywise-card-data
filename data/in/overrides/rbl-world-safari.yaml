@@ -1,0 +1,16 @@
+# From 2026-12-01 the issuer page excludes fuel and auto, insurance, railways,
+# wallets and MCC 5960 from Travel Points. International spends earn none and
+# travel earns 5 per ₹100. Lists replace upstream's, so its entries are repeated.
+reward:
+  tiers:
+    - id: travel
+      label: Travel
+      earn: { units: 5, perAmount: 100 }
+      match: { categories: [travel] }
+  exclusions:
+    categories: [fuel, wallet-loads, rent, emi, insurance, international]
+    mcc: ["6513", "0032", "2541", "4001", "5541", "5542", "5172", "6300", "6310", "0066", "4011", "4112", "6540", "5960"]
+    keywords: [irctc, indian railways]
+source:
+  retrievedOn: 2026-12-22
+verifiedOn: 2026-12-22

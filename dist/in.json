@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "country": "IN",
   "currency": "INR",
+  "updatedOn": "2026-12-22",
   "upstream": {
     "repo": "https://github.com/DrftingWood/credit_cards_india",
     "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df",
@@ -528,15 +529,6 @@
       },
       "spendGoals": [
         {
-          "id": "milestone-1",
-          "kind": "MILESTONE",
-          "target": 190000,
-          "period": "CARD_YEAR",
-          "benefit": "7,500 Membership Rewards points (Platinum Travel Collection)",
-          "value": 2250,
-          "repeatable": true
-        },
-        {
           "id": "milestone-2",
           "kind": "MILESTONE",
           "target": 400000,
@@ -550,24 +542,25 @@
           "kind": "MILESTONE",
           "target": 700000,
           "period": "CARD_YEAR",
-          "benefit": "22,500 Membership Rewards points + Taj Experiences E-Gift Card worth ₹10,000",
-          "value": 16750,
+          "benefit": "Taj Experiences E-Gift Card worth ₹20,000",
+          "value": 20000,
           "repeatable": true
         }
       ],
       "validFrom": "2014-01-01",
       "source": {
         "url": "https://www.americanexpress.com/in/credit-cards/platinum-travel-credit-card/",
-        "retrievedOn": "2026-07-05",
+        "retrievedOn": "2026-12-22",
         "type": "issuer-page"
       },
-      "verifiedOn": "2026-07-05",
+      "verifiedOn": "2026-12-22",
       "confidence": "medium",
       "needsReview": false,
       "origin": {
         "dataset": "DrftingWood/credit_cards_india",
         "path": "data/cards/amex/platinum-travel.yaml",
-        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df"
+        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df",
+        "overridden": true
       }
     },
     {
@@ -3745,9 +3738,9 @@
         "tiers": [
           {
             "id": "travel-edge-portal",
-            "label": "Travel edge portal",
+            "label": "Travel EDGE (60 points per ₹200)",
             "earn": {
-              "units": 5.0,
+              "units": 60,
               "perAmount": 200
             },
             "match": {
@@ -3755,7 +3748,9 @@
                 "travel"
               ],
               "merchants": [
-                "edge-travel"
+                "edge travel",
+                "travel edge",
+                "traveledge"
               ]
             },
             "capBuckets": [
@@ -3770,7 +3765,18 @@
               "units": 12,
               "perAmount": 200
             },
-            "match": {}
+            "match": {},
+            "slabs": [
+              {
+                "uptoSpend": 150000,
+                "percent": 6
+              },
+              {
+                "percent": 17.5
+              }
+            ],
+            "slabPeriod": "CALENDAR_MONTH",
+            "notes": "12 points per ₹200, and 35 per ₹200 on spend above ₹1.5 lakh in a calendar month."
           }
         ],
         "capBuckets": [
@@ -3798,7 +3804,7 @@
           ]
         },
         "notes": [
-          "Not modelled: 'monthly-spend-above-threshold' has no category, merchant, MCC or channel to match on. 35 EDGE Reward points per ₹200 on incremental spends above ₹1.5L in a calendar month; the 35-point rate applies on spends up to (assigned credit limit + ₹1.5L) per calendar month.",
+          "The higher rate above ₹1.5 lakh stops at your credit limit plus ₹1.5 lakh a month, then 12 per ₹200. The limit is yours alone, so it is not in these rules.",
           "Transfer to airline partners capped at 5,00,000 EDGE points per year."
         ]
       },
@@ -3834,8 +3840,131 @@
       "origin": {
         "dataset": "DrftingWood/credit_cards_india",
         "path": "data/cards/axis/magnus.yaml",
-        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df"
-      }
+        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df",
+        "overridden": true
+      },
+      "changes": [
+        {
+          "effectiveFrom": "2027-01-01",
+          "summary": "Above ₹1.5 lakh a month you earn 24 points per ₹200 instead of 35, with at most 20,000 extra points a month. Travel EDGE's 5X covers ₹50,000 of bookings a month.",
+          "confidence": "high",
+          "source": {
+            "url": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-revision-of-magnus-credit-card.pdf",
+            "retrievedOn": "2026-12-22",
+            "type": "issuer-tnc"
+          },
+          "reward": {
+            "unit": "POINTS",
+            "unitName": "EDGE Reward Points",
+            "unitValue": 0.44,
+            "unitValueRealized": 0.18,
+            "rounding": "FLOOR_PER_BLOCK",
+            "tiers": [
+              {
+                "id": "travel-edge-portal",
+                "label": "Travel EDGE (60 points per ₹200)",
+                "earn": {
+                  "units": 60,
+                  "perAmount": 200
+                },
+                "match": {
+                  "categories": [
+                    "travel"
+                  ],
+                  "merchants": [
+                    "edge travel",
+                    "travel edge",
+                    "traveledge"
+                  ]
+                },
+                "capBuckets": [
+                  "travel-edge-portal-cap"
+                ],
+                "notes": "5X (60 EDGE Reward Points per ₹200) on Travel EDGE portal spends, capped at ₹2,00,000 per calendar month; base rate thereafter."
+              },
+              {
+                "id": "base",
+                "label": "Everything else",
+                "earn": {
+                  "units": 12,
+                  "perAmount": 200
+                },
+                "match": {},
+                "slabs": [
+                  {
+                    "uptoSpend": 150000,
+                    "percent": 6
+                  },
+                  {
+                    "uptoSpend": 483333.33,
+                    "percent": 12
+                  },
+                  {
+                    "percent": 6
+                  }
+                ],
+                "slabPeriod": "CALENDAR_MONTH",
+                "notes": "12 points per ₹200, and 24 per ₹200 on spend above ₹1.5 lakh in a calendar month until the extra 12 reach 20,000 points."
+              }
+            ],
+            "capBuckets": [
+              {
+                "id": "travel-edge-portal-cap",
+                "label": "Travel edge portal cap",
+                "limit": 50000,
+                "unit": "SPEND",
+                "period": "CALENDAR_MONTH"
+              }
+            ],
+            "exclusions": {
+              "categories": [
+                "fuel",
+                "wallet-loads",
+                "rent",
+                "government",
+                "insurance",
+                "utilities",
+                "education",
+                "jewellery"
+              ],
+              "mcc": [
+                "6513"
+              ]
+            },
+            "notes": [
+              "The higher rate above ₹1.5 lakh stops at your credit limit plus ₹1.5 lakh a month, then 12 per ₹200. The limit is yours alone, so it is not in these rules.",
+              "Transfer to airline partners capped at 5,00,000 EDGE points per year."
+            ]
+          }
+        },
+        {
+          "effectiveFrom": "2027-07-01",
+          "summary": "The annual fee becomes ₹15,000. Spending no longer waives it; a ₹30 lakh relationship value with Axis for 9 of 12 months does.",
+          "confidence": "high",
+          "source": {
+            "url": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-revision-of-magnus-credit-card.pdf",
+            "retrievedOn": "2026-12-22",
+            "type": "issuer-tnc"
+          },
+          "fees": {
+            "joining": 12500,
+            "annual": 15000,
+            "forexMarkupPct": 2.0,
+            "taxApplicable": true
+          },
+          "spendGoals": [
+            {
+              "id": "milestone-1",
+              "kind": "MILESTONE",
+              "target": 150000,
+              "period": "CALENDAR_MONTH",
+              "benefit": "Eligibility for 25,000 EDGE Miles voucher (one-time per tenure)",
+              "value": 25000,
+              "repeatable": true
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "axis-miles-more",
@@ -4807,7 +4936,7 @@
         "unit": "CASHBACK",
         "unitName": "Cashback",
         "unitValue": 1,
-        "rounding": "EXACT",
+        "rounding": "FLOOR_PER_TRANSACTION",
         "tiers": [
           {
             "id": "upi-scan-pay",
@@ -4824,8 +4953,9 @@
               "minTxn": 100
             },
             "capBuckets": [
-              "total"
-            ]
+              "upi-scan-pay-cap"
+            ],
+            "overflow": "NONE"
           },
           {
             "id": "base",
@@ -4834,17 +4964,19 @@
               "units": 1,
               "perAmount": 100
             },
-            "match": {},
-            "capBuckets": [
-              "total"
-            ]
+            "match": {
+              "minTxn": 100
+            }
           }
         ],
         "capBuckets": [
           {
-            "id": "total",
-            "label": "Cashback cap",
-            "limit": 500,
+            "id": "upi-scan-pay-cap",
+            "label": "super.money 3% cap",
+            "limit": 100,
+            "limitFromTiers": [
+              "base"
+            ],
             "unit": "REWARD",
             "period": "STATEMENT_CYCLE"
           }
@@ -4859,23 +4991,28 @@
             "education",
             "government",
             "rent",
-            "emi"
+            "emi",
+            "utilities",
+            "gift-cards"
+          ],
+          "keywords": [
+            "fastag",
+            "toll plaza"
           ]
         },
         "notes": [
-          "Some sources say the ₹500 per statement cap was removed from 2026-01-01; others still list it.",
-          "One listing says 3% earnings are limited by cashback earned on other spends in the same statement."
+          "Telecom, financial institutions, watch and silverware stores, bridge and road fees earn nothing; Axis goes by merchant code, which an SMS rarely shows.",
+          "3% cashback above the cap is not paid later. Axis keeps it as a surplus for two statements, only to offset refunds and EMI conversions."
         ]
       },
-      "validFrom": "2025-05-23",
       "source": {
-        "url": "https://www.business-standard.com/finance/personal-finance/no-annual-fee-3-cashback-axis-bank-super-money-rupay-credit-card-is-here-125052300335_1.html",
-        "retrievedOn": "2026-11-11",
-        "type": "press"
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/axis-bank-supermoney-rupay-credit-card.pdf?sfvrsn=b2de24db_4",
+        "retrievedOn": "2026-12-22",
+        "type": "issuer-tnc"
       },
-      "verifiedOn": "2026-11-11",
-      "confidence": "low",
-      "needsReview": true,
+      "verifiedOn": "2026-12-22",
+      "confidence": "high",
+      "needsReview": false,
       "origin": {
         "dataset": "pennywise-card-data",
         "path": "data/in/cards/axis/axis-supermoney-rupay.yaml"
@@ -7939,7 +8076,7 @@
             "id": "uni-store-vouchers",
             "label": "Uni store vouchers",
             "earn": {
-              "units": 5,
+              "units": 500,
               "perAmount": 100
             },
             "match": {
@@ -7987,7 +8124,8 @@
       "origin": {
         "dataset": "DrftingWood/credit_cards_india",
         "path": "data/cards/bob/uni-goldx.yaml",
-        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df"
+        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df",
+        "overridden": true
       }
     },
     {
@@ -18910,26 +19048,41 @@
         "rounding": "FLOOR_PER_BLOCK",
         "tiers": [
           {
-            "id": "international-spend",
-            "label": "International spend",
+            "id": "airline-direct",
+            "label": "Qatar Airways and British Airways",
             "earn": {
-              "units": 4,
-              "perAmount": 100
+              "units": 5,
+              "perAmount": 200
+            },
+            "match": {
+              "merchants": [
+                "qatar airways",
+                "british airways"
+              ]
+            }
+          },
+          {
+            "id": "utility-government-education-insurance",
+            "label": "Utility, government, education and insurance",
+            "earn": {
+              "units": 1,
+              "perAmount": 200
             },
             "match": {
               "categories": [
-                "international",
-                "travel"
+                "utilities",
+                "government",
+                "education",
+                "insurance"
               ]
-            },
-            "notes": "Accelerated Avios on international / travel spends"
+            }
           },
           {
             "id": "base",
             "label": "Everything else",
             "earn": {
-              "units": 2,
-              "perAmount": 100
+              "units": 3,
+              "perAmount": 200
             },
             "match": {}
           }
@@ -18939,28 +19092,88 @@
             "fuel",
             "wallet-loads",
             "rent",
-            "insurance",
             "emi"
           ],
           "mcc": [
             "6513"
           ]
-        }
+        },
+        "notes": [
+          "In-store spends at your chosen preferred destination earn 6 Avios per ₹200.",
+          "Avios are earned only up to the credit limit in each statement cycle."
+        ]
       },
       "validFrom": "2024-01-01",
       "source": {
         "url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/avios-visa-infinite-credit-card.html",
-        "retrievedOn": "2026-07-05",
+        "retrievedOn": "2026-12-22",
         "type": "issuer-page"
       },
-      "verifiedOn": "2026-07-05",
+      "verifiedOn": "2026-12-22",
       "confidence": "medium",
-      "needsReview": false,
+      "needsReview": true,
       "origin": {
         "dataset": "DrftingWood/credit_cards_india",
         "path": "data/cards/indusind/avios.yaml",
-        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df"
-      }
+        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df",
+        "overridden": true
+      },
+      "spendGoals": [
+        {
+          "id": "milestone-8l",
+          "kind": "MILESTONE",
+          "target": 800000,
+          "period": "CARD_YEAR",
+          "benefit": "18,000 bonus Avios",
+          "repeatable": true
+        },
+        {
+          "id": "milestone-16l",
+          "kind": "MILESTONE",
+          "target": 1600000,
+          "period": "CARD_YEAR",
+          "benefit": "Another 18,000 bonus Avios",
+          "repeatable": true
+        }
+      ],
+      "changes": [
+        {
+          "effectiveFrom": "2027-01-01",
+          "summary": "A new milestone gives 6,000 Avios at ₹4 lakh, from your next card year. Meet and greet ends.",
+          "confidence": "medium",
+          "source": {
+            "url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/avios-visa-infinite-credit-card.html",
+            "retrievedOn": "2026-12-22",
+            "type": "issuer-page"
+          },
+          "spendGoals": [
+            {
+              "id": "milestone-8l",
+              "kind": "MILESTONE",
+              "target": 800000,
+              "period": "CARD_YEAR",
+              "benefit": "18,000 bonus Avios",
+              "repeatable": true
+            },
+            {
+              "id": "milestone-16l",
+              "kind": "MILESTONE",
+              "target": 1600000,
+              "period": "CARD_YEAR",
+              "benefit": "Another 18,000 bonus Avios",
+              "repeatable": true
+            },
+            {
+              "id": "milestone-4l",
+              "kind": "MILESTONE",
+              "target": 400000,
+              "period": "CARD_YEAR",
+              "benefit": "6,000 bonus Avios (from your next card year)",
+              "repeatable": true
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "indusind-celesta",
@@ -20785,8 +20998,67 @@
       "origin": {
         "dataset": "DrftingWood/credit_cards_india",
         "path": "data/cards/kotak/indianoil-kotak.yaml",
-        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df"
-      }
+        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df",
+        "overridden": true
+      },
+      "changes": [
+        {
+          "effectiveFrom": "2027-01-01",
+          "summary": "The annual fee waiver needs ₹1.5 lakh of spend a year instead of ₹50,000.",
+          "confidence": "high",
+          "source": {
+            "url": "https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf",
+            "retrievedOn": "2026-12-22",
+            "type": "issuer-mitc"
+          },
+          "spendGoals": [
+            {
+              "id": "fee-waiver",
+              "kind": "FEE_WAIVER",
+              "target": 150000,
+              "period": "CARD_YEAR",
+              "benefit": "Annual fee waived",
+              "value": 449,
+              "repeatable": true
+            }
+          ]
+        },
+        {
+          "effectiveFrom": "2027-01-10",
+          "summary": "Rent, wallet, utility, education, railway, toll, gaming, agricultural, contractor and B2B spends stop counting towards the annual fee waiver.",
+          "confidence": "high",
+          "source": {
+            "url": "https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf",
+            "retrievedOn": "2026-12-22",
+            "type": "issuer-mitc"
+          },
+          "spendGoals": [
+            {
+              "id": "fee-waiver",
+              "kind": "FEE_WAIVER",
+              "target": 150000,
+              "period": "CARD_YEAR",
+              "benefit": "Annual fee waived",
+              "value": 449,
+              "repeatable": true,
+              "exclusions": {
+                "categories": [
+                  "rent",
+                  "wallet-loads",
+                  "utilities",
+                  "education"
+                ],
+                "keywords": [
+                  "irctc",
+                  "indian railways",
+                  "fastag",
+                  "toll plaza"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "kotak-811-dreamdifferent",
@@ -20967,8 +21239,57 @@
       "origin": {
         "dataset": "DrftingWood/credit_cards_india",
         "path": "data/cards/kotak/air.yaml",
-        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df"
-      }
+        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df",
+        "overridden": true
+      },
+      "spendGoals": [
+        {
+          "id": "fee-waiver",
+          "kind": "FEE_WAIVER",
+          "target": 250000,
+          "period": "CARD_YEAR",
+          "benefit": "Annual fee waived",
+          "value": 999,
+          "repeatable": true
+        }
+      ],
+      "changes": [
+        {
+          "effectiveFrom": "2027-01-10",
+          "summary": "Rent, wallet, utility, education, railway, toll, gaming, agricultural, contractor and B2B spends stop counting towards the annual fee waiver.",
+          "confidence": "high",
+          "source": {
+            "url": "https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf",
+            "retrievedOn": "2026-12-22",
+            "type": "issuer-mitc"
+          },
+          "spendGoals": [
+            {
+              "id": "fee-waiver",
+              "kind": "FEE_WAIVER",
+              "target": 250000,
+              "period": "CARD_YEAR",
+              "benefit": "Annual fee waived",
+              "value": 999,
+              "repeatable": true,
+              "exclusions": {
+                "categories": [
+                  "rent",
+                  "wallet-loads",
+                  "utilities",
+                  "education"
+                ],
+                "keywords": [
+                  "irctc",
+                  "indian railways",
+                  "fastag",
+                  "toll plaza"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "kotak-air-plus",
@@ -21055,8 +21376,57 @@
       "origin": {
         "dataset": "DrftingWood/credit_cards_india",
         "path": "data/cards/kotak/air-plus.yaml",
-        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df"
-      }
+        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df",
+        "overridden": true
+      },
+      "spendGoals": [
+        {
+          "id": "fee-waiver",
+          "kind": "FEE_WAIVER",
+          "target": 400000,
+          "period": "CARD_YEAR",
+          "benefit": "Annual fee waived",
+          "value": 3000,
+          "repeatable": true
+        }
+      ],
+      "changes": [
+        {
+          "effectiveFrom": "2027-01-10",
+          "summary": "Rent, wallet, utility, education, railway, toll, gaming, agricultural, contractor and B2B spends stop counting towards the annual fee waiver.",
+          "confidence": "high",
+          "source": {
+            "url": "https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf",
+            "retrievedOn": "2026-12-22",
+            "type": "issuer-mitc"
+          },
+          "spendGoals": [
+            {
+              "id": "fee-waiver",
+              "kind": "FEE_WAIVER",
+              "target": 400000,
+              "period": "CARD_YEAR",
+              "benefit": "Annual fee waived",
+              "value": 3000,
+              "repeatable": true,
+              "exclusions": {
+                "categories": [
+                  "rent",
+                  "wallet-loads",
+                  "utilities",
+                  "education"
+                ],
+                "keywords": [
+                  "irctc",
+                  "indian railways",
+                  "fastag",
+                  "toll plaza"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "kotak-air-plus-prime",
@@ -21173,8 +21543,57 @@
       "origin": {
         "dataset": "DrftingWood/credit_cards_india",
         "path": "data/cards/kotak/air-plus-prime.yaml",
-        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df"
-      }
+        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df",
+        "overridden": true
+      },
+      "spendGoals": [
+        {
+          "id": "fee-waiver",
+          "kind": "FEE_WAIVER",
+          "target": 400000,
+          "period": "CARD_YEAR",
+          "benefit": "Annual fee waived",
+          "value": 3000,
+          "repeatable": true
+        }
+      ],
+      "changes": [
+        {
+          "effectiveFrom": "2027-01-10",
+          "summary": "Rent, wallet, utility, education, railway, toll, gaming, agricultural, contractor and B2B spends stop counting towards the annual fee waiver.",
+          "confidence": "high",
+          "source": {
+            "url": "https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf",
+            "retrievedOn": "2026-12-22",
+            "type": "issuer-mitc"
+          },
+          "spendGoals": [
+            {
+              "id": "fee-waiver",
+              "kind": "FEE_WAIVER",
+              "target": 400000,
+              "period": "CARD_YEAR",
+              "benefit": "Annual fee waived",
+              "value": 3000,
+              "repeatable": true,
+              "exclusions": {
+                "categories": [
+                  "rent",
+                  "wallet-loads",
+                  "utilities",
+                  "education"
+                ],
+                "keywords": [
+                  "irctc",
+                  "indian railways",
+                  "fastag",
+                  "toll plaza"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "kotak-cashback-plus",
@@ -21301,8 +21720,46 @@
       "origin": {
         "dataset": "DrftingWood/credit_cards_india",
         "path": "data/cards/kotak/cashback-plus.yaml",
-        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df"
-      }
+        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df",
+        "overridden": true
+      },
+      "changes": [
+        {
+          "effectiveFrom": "2027-01-10",
+          "summary": "Rent, wallet, utility, education, railway, toll, gaming, agricultural, contractor and B2B spends stop counting towards the annual fee waiver.",
+          "confidence": "high",
+          "source": {
+            "url": "https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf",
+            "retrievedOn": "2026-12-22",
+            "type": "issuer-mitc"
+          },
+          "spendGoals": [
+            {
+              "id": "fee-waiver",
+              "kind": "FEE_WAIVER",
+              "target": 200000,
+              "period": "CARD_YEAR",
+              "benefit": "Annual fee waived",
+              "value": 750,
+              "repeatable": true,
+              "exclusions": {
+                "categories": [
+                  "rent",
+                  "wallet-loads",
+                  "utilities",
+                  "education"
+                ],
+                "keywords": [
+                  "irctc",
+                  "indian railways",
+                  "fastag",
+                  "toll plaza"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "kotak-cashback-plus-prime",
@@ -21453,8 +21910,46 @@
       "origin": {
         "dataset": "DrftingWood/credit_cards_india",
         "path": "data/cards/kotak/cashback-plus-prime.yaml",
-        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df"
-      }
+        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df",
+        "overridden": true
+      },
+      "changes": [
+        {
+          "effectiveFrom": "2027-01-10",
+          "summary": "Rent, wallet, utility, education, railway, toll, gaming, agricultural, contractor and B2B spends stop counting towards the annual fee waiver.",
+          "confidence": "high",
+          "source": {
+            "url": "https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf",
+            "retrievedOn": "2026-12-22",
+            "type": "issuer-mitc"
+          },
+          "spendGoals": [
+            {
+              "id": "fee-waiver",
+              "kind": "FEE_WAIVER",
+              "target": 200000,
+              "period": "CARD_YEAR",
+              "benefit": "Annual fee waived",
+              "value": 750,
+              "repeatable": true,
+              "exclusions": {
+                "categories": [
+                  "rent",
+                  "wallet-loads",
+                  "utilities",
+                  "education"
+                ],
+                "keywords": [
+                  "irctc",
+                  "indian railways",
+                  "fastag",
+                  "toll plaza"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "kotak-wealth-management-infinite",
@@ -21537,8 +22032,8 @@
       "tier": "mid",
       "currency": "INR",
       "fees": {
-        "joining": 0,
-        "annual": 0,
+        "joining": 499,
+        "annual": 499,
         "forexMarkupPct": 3.5,
         "taxApplicable": true
       },
@@ -21598,10 +22093,10 @@
         {
           "id": "fee-waiver",
           "kind": "FEE_WAIVER",
-          "target": 150000,
+          "target": 50000,
           "period": "CARD_YEAR",
           "benefit": "Annual fee waived",
-          "value": 0,
+          "value": 499,
           "repeatable": true
         }
       ],
@@ -21617,8 +22112,46 @@
       "origin": {
         "dataset": "DrftingWood/credit_cards_india",
         "path": "data/cards/kotak/league-platinum.yaml",
-        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df"
-      }
+        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df",
+        "overridden": true
+      },
+      "changes": [
+        {
+          "effectiveFrom": "2027-01-10",
+          "summary": "Rent, wallet, utility, education, railway, toll, gaming, agricultural, contractor and B2B spends stop counting towards the annual fee waiver.",
+          "confidence": "high",
+          "source": {
+            "url": "https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf",
+            "retrievedOn": "2026-12-22",
+            "type": "issuer-mitc"
+          },
+          "spendGoals": [
+            {
+              "id": "fee-waiver",
+              "kind": "FEE_WAIVER",
+              "target": 50000,
+              "period": "CARD_YEAR",
+              "benefit": "Annual fee waived",
+              "value": 499,
+              "repeatable": true,
+              "exclusions": {
+                "categories": [
+                  "rent",
+                  "wallet-loads",
+                  "utilities",
+                  "education"
+                ],
+                "keywords": [
+                  "irctc",
+                  "indian railways",
+                  "fastag",
+                  "toll plaza"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "kotak-solitaire",
@@ -21844,7 +22377,18 @@
           "period": "CARD_YEAR",
           "benefit": "Up to ₹27,000 White Pass value on ₹12,00,000 annual spend",
           "value": 27000,
-          "repeatable": true
+          "repeatable": true,
+          "exclusions": {
+            "categories": [
+              "utilities",
+              "education",
+              "wallet-loads",
+              "fuel",
+              "rent",
+              "government",
+              "insurance"
+            ]
+          }
         }
       ],
       "validFrom": "2022-01-01",
@@ -21859,8 +22403,72 @@
       "origin": {
         "dataset": "DrftingWood/credit_cards_india",
         "path": "data/cards/kotak/white.yaml",
-        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df"
-      }
+        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df",
+        "overridden": true
+      },
+      "changes": [
+        {
+          "effectiveFrom": "2027-01-10",
+          "summary": "Rent, wallet, utility, education, railway, toll, gaming, agricultural, contractor and B2B spends stop counting towards the annual fee waiver, and railway, toll, agricultural, contractor and B2B spends towards milestones.",
+          "confidence": "high",
+          "source": {
+            "url": "https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf",
+            "retrievedOn": "2026-12-22",
+            "type": "issuer-mitc"
+          },
+          "spendGoals": [
+            {
+              "id": "fee-waiver",
+              "kind": "FEE_WAIVER",
+              "target": 500000,
+              "period": "CARD_YEAR",
+              "benefit": "Annual fee waived",
+              "value": 3000,
+              "repeatable": true,
+              "exclusions": {
+                "categories": [
+                  "rent",
+                  "wallet-loads",
+                  "utilities",
+                  "education"
+                ],
+                "keywords": [
+                  "irctc",
+                  "indian railways",
+                  "fastag",
+                  "toll plaza"
+                ]
+              }
+            },
+            {
+              "id": "milestone-1",
+              "kind": "MILESTONE",
+              "target": 1200000,
+              "period": "CARD_YEAR",
+              "benefit": "Up to ₹27,000 White Pass value on ₹12,00,000 annual spend",
+              "value": 27000,
+              "repeatable": true,
+              "exclusions": {
+                "categories": [
+                  "utilities",
+                  "education",
+                  "wallet-loads",
+                  "fuel",
+                  "rent",
+                  "government",
+                  "insurance"
+                ],
+                "keywords": [
+                  "irctc",
+                  "indian railways",
+                  "fastag",
+                  "toll plaza"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "kotak-white-reserve",
@@ -21874,8 +22482,8 @@
       "tier": "super-premium",
       "currency": "INR",
       "fees": {
-        "joining": 3000,
-        "annual": 3000,
+        "joining": 12500,
+        "annual": 12500,
         "forexMarkupPct": 2.0,
         "taxApplicable": true
       },
@@ -21926,18 +22534,18 @@
         {
           "id": "fee-waiver",
           "kind": "FEE_WAIVER",
-          "target": 750000,
+          "target": 1000000,
           "period": "CARD_YEAR",
           "benefit": "Annual fee waived",
-          "value": 3000,
+          "value": 12500,
           "repeatable": true
         }
       ],
       "validFrom": "2020-01-01",
       "source": {
-        "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-reserve-credit-card.html",
-        "retrievedOn": "2026-07-03",
-        "type": "issuer-page"
+        "url": "https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf",
+        "retrievedOn": "2026-12-22",
+        "type": "issuer-mitc"
       },
       "verifiedOn": "2026-07-03",
       "confidence": "medium",
@@ -21945,7 +22553,8 @@
       "origin": {
         "dataset": "DrftingWood/credit_cards_india",
         "path": "data/cards/kotak/white-reserve.yaml",
-        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df"
+        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df",
+        "overridden": true
       }
     },
     {
@@ -22049,7 +22658,18 @@
           "period": "CARD_YEAR",
           "benefit": "7,500 bonus Zen points on ₹3L spend (or 15,000 on ₹6L) per year",
           "value": 1125,
-          "repeatable": true
+          "repeatable": true,
+          "exclusions": {
+            "categories": [
+              "utilities",
+              "education",
+              "wallet-loads",
+              "fuel",
+              "rent",
+              "government",
+              "insurance"
+            ]
+          }
         }
       ],
       "validFrom": "2023-01-01",
@@ -22064,8 +22684,72 @@
       "origin": {
         "dataset": "DrftingWood/credit_cards_india",
         "path": "data/cards/kotak/zen-signature.yaml",
-        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df"
-      }
+        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df",
+        "overridden": true
+      },
+      "changes": [
+        {
+          "effectiveFrom": "2027-01-10",
+          "summary": "Rent, wallet, utility, education, railway, toll, gaming, agricultural, contractor and B2B spends stop counting towards the annual fee waiver, and railway, toll, agricultural, contractor and B2B spends towards milestones.",
+          "confidence": "high",
+          "source": {
+            "url": "https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf",
+            "retrievedOn": "2026-12-22",
+            "type": "issuer-mitc"
+          },
+          "spendGoals": [
+            {
+              "id": "fee-waiver",
+              "kind": "FEE_WAIVER",
+              "target": 150000,
+              "period": "CARD_YEAR",
+              "benefit": "Annual fee waived",
+              "value": 1500,
+              "repeatable": true,
+              "exclusions": {
+                "categories": [
+                  "rent",
+                  "wallet-loads",
+                  "utilities",
+                  "education"
+                ],
+                "keywords": [
+                  "irctc",
+                  "indian railways",
+                  "fastag",
+                  "toll plaza"
+                ]
+              }
+            },
+            {
+              "id": "milestone-1",
+              "kind": "MILESTONE",
+              "target": 300000,
+              "period": "CARD_YEAR",
+              "benefit": "7,500 bonus Zen points on ₹3L spend (or 15,000 on ₹6L) per year",
+              "value": 1125,
+              "repeatable": true,
+              "exclusions": {
+                "categories": [
+                  "utilities",
+                  "education",
+                  "wallet-loads",
+                  "fuel",
+                  "rent",
+                  "government",
+                  "insurance"
+                ],
+                "keywords": [
+                  "irctc",
+                  "indian railways",
+                  "fastag",
+                  "toll plaza"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "kotak-myntra-kaching",
@@ -22242,7 +22926,7 @@
           "id": "milestone-1",
           "kind": "MILESTONE",
           "target": 10000,
-          "period": "CALENDAR_MONTH",
+          "period": "STATEMENT_CYCLE",
           "benefit": "1 PVR INOX movie ticket (worth ₹300) per ₹10,000 monthly spend; scales up to 10 tickets at ₹1,05,000/month",
           "value": 300,
           "repeatable": true
@@ -22260,8 +22944,44 @@
       "origin": {
         "dataset": "DrftingWood/credit_cards_india",
         "path": "data/cards/kotak/pvr-inox.yaml",
-        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df"
-      }
+        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df",
+        "overridden": true
+      },
+      "changes": [
+        {
+          "effectiveFrom": "2026-12-20",
+          "summary": "Utility, education, wallet, rent, gaming and railway spends no longer count towards movie tickets.",
+          "confidence": "high",
+          "source": {
+            "url": "https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf",
+            "retrievedOn": "2026-12-22",
+            "type": "issuer-mitc"
+          },
+          "spendGoals": [
+            {
+              "id": "milestone-1",
+              "kind": "MILESTONE",
+              "target": 10000,
+              "period": "STATEMENT_CYCLE",
+              "benefit": "1 PVR INOX movie ticket (worth ₹300) per ₹10,000 monthly spend; scales up to 10 tickets at ₹1,05,000/month",
+              "value": 300,
+              "repeatable": true,
+              "exclusions": {
+                "categories": [
+                  "utilities",
+                  "education",
+                  "wallet-loads",
+                  "rent"
+                ],
+                "keywords": [
+                  "irctc",
+                  "indian railways"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "kotak-pvr-gold",
@@ -22276,7 +22996,7 @@
       "coBrand": "PVR INOX",
       "currency": "INR",
       "fees": {
-        "joining": 499,
+        "joining": 0,
         "annual": 499,
         "forexMarkupPct": 3.5,
         "taxApplicable": true
@@ -22331,12 +23051,21 @@
       },
       "spendGoals": [
         {
-          "id": "fee-waiver",
-          "kind": "FEE_WAIVER",
-          "target": 75000,
-          "period": "CARD_YEAR",
-          "benefit": "Annual fee waived",
-          "value": 499,
+          "id": "ticket-1",
+          "kind": "MILESTONE",
+          "target": 10000,
+          "period": "STATEMENT_CYCLE",
+          "benefit": "1 PVR INOX ticket (up to ₹400)",
+          "value": 400,
+          "repeatable": true
+        },
+        {
+          "id": "ticket-2",
+          "kind": "MILESTONE",
+          "target": 15000,
+          "period": "STATEMENT_CYCLE",
+          "benefit": "A second PVR INOX ticket (up to ₹400)",
+          "value": 400,
           "repeatable": true
         }
       ],
@@ -22352,8 +23081,65 @@
       "origin": {
         "dataset": "DrftingWood/credit_cards_india",
         "path": "data/cards/kotak/pvr-gold.yaml",
-        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df"
-      }
+        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df",
+        "overridden": true
+      },
+      "changes": [
+        {
+          "effectiveFrom": "2026-12-20",
+          "summary": "Utility, education, wallet, rent, gaming and railway spends no longer count towards movie tickets.",
+          "confidence": "high",
+          "source": {
+            "url": "https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf",
+            "retrievedOn": "2026-12-22",
+            "type": "issuer-mitc"
+          },
+          "spendGoals": [
+            {
+              "id": "ticket-1",
+              "kind": "MILESTONE",
+              "target": 10000,
+              "period": "STATEMENT_CYCLE",
+              "benefit": "1 PVR INOX ticket (up to ₹400)",
+              "value": 400,
+              "repeatable": true,
+              "exclusions": {
+                "categories": [
+                  "utilities",
+                  "education",
+                  "wallet-loads",
+                  "rent"
+                ],
+                "keywords": [
+                  "irctc",
+                  "indian railways"
+                ]
+              }
+            },
+            {
+              "id": "ticket-2",
+              "kind": "MILESTONE",
+              "target": 15000,
+              "period": "STATEMENT_CYCLE",
+              "benefit": "A second PVR INOX ticket (up to ₹400)",
+              "value": 400,
+              "repeatable": true,
+              "exclusions": {
+                "categories": [
+                  "utilities",
+                  "education",
+                  "wallet-loads",
+                  "rent"
+                ],
+                "keywords": [
+                  "irctc",
+                  "indian railways"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "kvb-honour",
@@ -23245,6 +24031,19 @@
         "rounding": "FLOOR_PER_BLOCK",
         "tiers": [
           {
+            "id": "travel",
+            "label": "Travel",
+            "earn": {
+              "units": 5,
+              "perAmount": 100
+            },
+            "match": {
+              "categories": [
+                "travel"
+              ]
+            }
+          },
+          {
             "id": "base",
             "label": "Everything else",
             "earn": {
@@ -23259,10 +24058,29 @@
             "fuel",
             "wallet-loads",
             "rent",
-            "emi"
+            "emi",
+            "insurance",
+            "international"
           ],
           "mcc": [
-            "6513"
+            "6513",
+            "0032",
+            "2541",
+            "4001",
+            "5541",
+            "5542",
+            "5172",
+            "6300",
+            "6310",
+            "0066",
+            "4011",
+            "4112",
+            "6540",
+            "5960"
+          ],
+          "keywords": [
+            "irctc",
+            "indian railways"
           ]
         }
       },
@@ -23289,16 +24107,17 @@
       "validFrom": "2018-01-01",
       "source": {
         "url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/world-safari-credit-card",
-        "retrievedOn": "2026-07-05",
+        "retrievedOn": "2026-12-22",
         "type": "issuer-page"
       },
-      "verifiedOn": "2026-07-05",
+      "verifiedOn": "2026-12-22",
       "confidence": "medium",
       "needsReview": false,
       "origin": {
         "dataset": "DrftingWood/credit_cards_india",
         "path": "data/cards/rbl/world-safari.yaml",
-        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df"
+        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df",
+        "overridden": true
       }
     },
     {
@@ -24614,6 +25433,203 @@
         "dataset": "DrftingWood/credit_cards_india",
         "path": "data/cards/sbi/doctors-ima.yaml",
         "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df"
+      }
+    },
+    {
+      "id": "sbi-eternal",
+      "country": "IN",
+      "name": "Eternal SBI Card",
+      "issuer": "sbi",
+      "networks": [
+        "mastercard",
+        "rupay"
+      ],
+      "status": "active",
+      "tier": "entry",
+      "coBrand": "Eternal (Zomato, Blinkit, District)",
+      "currency": "INR",
+      "fees": {
+        "joining": 499,
+        "annual": 499,
+        "forexMarkupPct": 3.5,
+        "taxApplicable": true
+      },
+      "reward": {
+        "unit": "CASHBACK",
+        "unitName": "Cashback",
+        "unitValue": 1,
+        "rounding": "FLOOR_PER_BLOCK",
+        "tiers": [
+          {
+            "id": "preferred-partners",
+            "label": "Apollo, Uber and Urban Company (5%)",
+            "earn": {
+              "units": 5,
+              "perAmount": 100
+            },
+            "match": {
+              "merchants": [
+                "apollo",
+                "uber",
+                "urban company",
+                "urbancompany"
+              ],
+              "minTxn": 100
+            },
+            "capBuckets": [
+              "partners-cap"
+            ],
+            "overflow": "NONE"
+          },
+          {
+            "id": "ixigo",
+            "label": "ixigo (1%, after a 4% discount at checkout)",
+            "earn": {
+              "units": 1,
+              "perAmount": 100
+            },
+            "match": {
+              "merchants": [
+                "ixigo"
+              ],
+              "minTxn": 100
+            },
+            "capBuckets": [
+              "partners-cap"
+            ],
+            "overflow": "NONE"
+          },
+          {
+            "id": "eternal-apps",
+            "label": "Zomato, Blinkit and District (discount at checkout)",
+            "earn": {
+              "units": 0,
+              "perAmount": 100
+            },
+            "match": {
+              "merchants": [
+                "zomato",
+                "blinkit",
+                "district"
+              ]
+            },
+            "notes": "10% off on Zomato, District and Blinkit beauty and electronics, 5% off on the rest of Blinkit, up to ₹2,000 a calendar month together. It comes off the price, so the amount charged earns no cashback."
+          },
+          {
+            "id": "base",
+            "label": "Everything else (1%)",
+            "earn": {
+              "units": 1,
+              "perAmount": 100
+            },
+            "match": {
+              "minTxn": 100
+            },
+            "capBuckets": [
+              "base-cap"
+            ]
+          }
+        ],
+        "capBuckets": [
+          {
+            "id": "partners-cap",
+            "label": "Partner cap",
+            "limit": 1000,
+            "unit": "REWARD",
+            "period": "STATEMENT_CYCLE"
+          },
+          {
+            "id": "base-cap",
+            "label": "1% cap",
+            "limit": 500,
+            "unit": "REWARD",
+            "period": "STATEMENT_CYCLE"
+          }
+        ],
+        "exclusions": {
+          "categories": [
+            "fuel",
+            "rent",
+            "insurance",
+            "jewellery",
+            "education",
+            "utilities",
+            "emi",
+            "gift-cards",
+            "cash-advance",
+            "government",
+            "wallet-loads"
+          ],
+          "mcc": [
+            "7311",
+            "4900",
+            "4215",
+            "4814",
+            "5094",
+            "5944",
+            "6513",
+            "5172",
+            "5541",
+            "5542",
+            "5983",
+            "6540",
+            "6541",
+            "9399",
+            "9311",
+            "5816",
+            "7993",
+            "7994",
+            "5965",
+            "6300",
+            "5942",
+            "8211",
+            "8220",
+            "8299",
+            "7399",
+            "5051",
+            "7631",
+            "7349",
+            "4225",
+            "5962",
+            "5963",
+            "5964",
+            "5966",
+            "5968",
+            "5969",
+            "5111",
+            "5192",
+            "5943",
+            "5947",
+            "8241",
+            "8244",
+            "8249",
+            "8351"
+          ]
+        }
+      },
+      "spendGoals": [
+        {
+          "id": "fee-waiver",
+          "kind": "FEE_WAIVER",
+          "target": 200000,
+          "period": "CARD_YEAR",
+          "benefit": "Annual fee waived",
+          "value": 499,
+          "repeatable": true
+        }
+      ],
+      "validFrom": "2026-10-15",
+      "source": {
+        "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/eternal-sbi-card/Eternal-SBI-Card-T-and-C-Booklet.pdf",
+        "retrievedOn": "2026-12-22",
+        "type": "issuer-tnc"
+      },
+      "verifiedOn": "2026-12-22",
+      "confidence": "medium",
+      "needsReview": false,
+      "origin": {
+        "dataset": "pennywise-card-data",
+        "path": "data/in/cards/sbi/sbi-eternal.yaml"
       }
     },
     {
@@ -30098,20 +31114,6 @@
         "rounding": "EXACT",
         "tiers": [
           {
-            "id": "duty-free",
-            "label": "Duty free",
-            "earn": {
-              "units": 3.33,
-              "perAmount": 150
-            },
-            "match": {
-              "categories": [
-                "international"
-              ]
-            },
-            "notes": "Flat 5 RP per ₹150 on all spends (= 3.33% at 1 RP = ₹1). Additional cashback on duty-free spends; reduced 2% foreign-currency markup."
-          },
-          {
             "id": "base",
             "label": "Everything else",
             "earn": {
@@ -30147,7 +31149,8 @@
       "origin": {
         "dataset": "DrftingWood/credit_cards_india",
         "path": "data/cards/standard-chartered/ultimate.yaml",
-        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df"
+        "commit": "663b5b1b1cb23ecd2f4257568f73f71b8ec6b2df",
+        "overridden": true
       }
     },
     {

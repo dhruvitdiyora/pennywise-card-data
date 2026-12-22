@@ -1,10 +1,28 @@
 # Build report (India)
 
-- Cards: **321** from 25 issuers (upstream commit `663b5b1b`)
-- With at least one machine-readable cap: 115
-- With spend goals (fee waiver / milestones): 213
-- Overridden or hand-authored here: 3
+- Cards: **322** from 25 issuers (upstream commit `663b5b1b`)
+- With at least one machine-readable cap: 116
+- With spend goals (fee waiver / milestones): 218
+- Overridden or hand-authored here: 22
 - Need review (terms only in free-text notes): 132
+
+## Dated changes
+
+- 2026-12-20 `kotak-pvr-gold`: Utility, education, wallet, rent, gaming and railway spends no longer count towards movie tickets.
+- 2026-12-20 `kotak-pvr-inox`: Utility, education, wallet, rent, gaming and railway spends no longer count towards movie tickets.
+- 2027-01-01 `axis-magnus`: Above ₹1.5 lakh a month you earn 24 points per ₹200 instead of 35, with at most 20,000 extra points a month. Travel EDGE's 5X covers ₹50,000 of bookings a month.
+- 2027-01-01 `indusind-avios`: A new milestone gives 6,000 Avios at ₹4 lakh, from your next card year. Meet and greet ends.
+- 2027-01-01 `kotak-indianoil-kotak`: The annual fee waiver needs ₹1.5 lakh of spend a year instead of ₹50,000.
+- 2027-01-10 `kotak-air`: Rent, wallet, utility, education, railway, toll, gaming, agricultural, contractor and B2B spends stop counting towards the annual fee waiver.
+- 2027-01-10 `kotak-air-plus`: Rent, wallet, utility, education, railway, toll, gaming, agricultural, contractor and B2B spends stop counting towards the annual fee waiver.
+- 2027-01-10 `kotak-air-plus-prime`: Rent, wallet, utility, education, railway, toll, gaming, agricultural, contractor and B2B spends stop counting towards the annual fee waiver.
+- 2027-01-10 `kotak-cashback-plus`: Rent, wallet, utility, education, railway, toll, gaming, agricultural, contractor and B2B spends stop counting towards the annual fee waiver.
+- 2027-01-10 `kotak-cashback-plus-prime`: Rent, wallet, utility, education, railway, toll, gaming, agricultural, contractor and B2B spends stop counting towards the annual fee waiver.
+- 2027-01-10 `kotak-indianoil-kotak`: Rent, wallet, utility, education, railway, toll, gaming, agricultural, contractor and B2B spends stop counting towards the annual fee waiver.
+- 2027-01-10 `kotak-league-platinum`: Rent, wallet, utility, education, railway, toll, gaming, agricultural, contractor and B2B spends stop counting towards the annual fee waiver.
+- 2027-01-10 `kotak-white`: Rent, wallet, utility, education, railway, toll, gaming, agricultural, contractor and B2B spends stop counting towards the annual fee waiver, and railway, toll, agricultural, contractor and B2B spends towards milestones.
+- 2027-01-10 `kotak-zen-signature`: Rent, wallet, utility, education, railway, toll, gaming, agricultural, contractor and B2B spends stop counting towards the annual fee waiver, and railway, toll, agricultural, contractor and B2B spends towards milestones.
+- 2027-07-01 `axis-magnus`: The annual fee becomes ₹15,000. Spending no longer waives it; a ₹30 lakh relationship value with Axis for 9 of 12 months does.
 
 ## Needs review
 
@@ -27,7 +45,6 @@
 - `axis-magnus` Axis Bank Magnus Credit Card
 - `axis-rupay` Axis Bank RuPay Credit Card
 - `axis-shoppers-stop` Axis Bank Shoppers Stop Credit Card
-- `axis-supermoney-rupay` Axis Bank SuperMoney RuPay Credit Card
 - `axis-fibe` Fibe Axis Bank Credit Card
 - `axis-flipkart` Flipkart Axis Bank Credit Card
 - `axis-flipkart-super-elite` Flipkart Axis Bank Super Elite Credit Card
@@ -70,6 +87,7 @@
 - `idfc-first-hello-cashback` IDFC FIRST Hello Cashback Credit Card
 - `idfc-first-mayura` IDFC FIRST Mayura Credit Card
 - `indusind-cred` CRED IndusInd Bank RuPay Credit Card
+- `indusind-avios` IndusInd Bank Avios Visa Infinite Credit Card
 - `indusind-crest` IndusInd Bank Crest Credit Card
 - `indusind-duo` IndusInd Bank Duo Card
 - `indusind-iconia` IndusInd Bank Iconia Credit Card

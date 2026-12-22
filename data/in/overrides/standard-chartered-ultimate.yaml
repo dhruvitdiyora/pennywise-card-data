@@ -1,0 +1,5 @@
+# Upstream's duty-free tier repeats the flat rate as a percentage (3.33 is 5 points
+# per ₹150), which made duty-free earn less than other spends. The flat rate covers it.
+reward:
+  tiers:
+    - { id: duty-free, _delete: true }

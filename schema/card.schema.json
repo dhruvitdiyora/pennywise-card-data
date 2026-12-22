@@ -12,33 +12,20 @@
     "name": { "type": "string", "minLength": 1 },
     "issuer": { "$ref": "#/$defs/slug" },
     "networks": { "type": "array", "items": { "enum": ["visa", "mastercard", "rupay", "amex", "diners", "discover", "jcb", "unionpay"] }, "uniqueItems": true },
-    "status": { "enum": ["active", "invite-only", "on-hold", "discontinued"] },
+    "status": { "enum": ["active", "invite-only", "on-hold", "discontinued", "upcoming"], "description": "`upcoming` cards have published terms and a `launchDate`; from that date treat them as active." },
+    "launchDate": { "type": "string", "format": "date" },
     "tier": { "type": ["string", "null"] },
     "coBrand": { "type": ["string", "null"], "description": "Partner brand for co-branded cards, e.g. Flipkart." },
     "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
-    "fees": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "joining": { "type": ["number", "null"], "minimum": 0 },
-        "annual": { "type": ["number", "null"], "minimum": 0 },
-        "forexMarkupPct": { "type": ["number", "null"], "minimum": 0 },
-        "taxApplicable": { "type": "boolean" }
-      }
-    },
+    "fees": { "$ref": "#/$defs/fees" },
     "reward": { "$ref": "#/$defs/reward" },
     "spendGoals": { "type": "array", "items": { "$ref": "#/$defs/spendGoal" } },
     "validFrom": { "type": ["string", "null"], "format": "date" },
-    "source": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["url"],
-      "properties": {
-        "url": { "type": "string", "pattern": "^https://" },
-        "retrievedOn": { "type": ["string", "null"] },
-        "type": { "type": ["string", "null"] }
-      }
+    "changes": {
+      "type": "array", "items": { "$ref": "#/$defs/change" },
+      "description": "Dated changes, oldest first, announced ones included. The top-level terms apply before the first date; on a later day, each change up to it replaces the blocks it holds."
     },
+    "source": { "$ref": "#/$defs/source" },
     "verifiedOn": { "type": "string", "format": "date" },
     "confidence": { "enum": ["high", "medium", "low"] },
     "needsReview": { "type": "boolean", "description": "True when some terms exist only as free text (see reward.notes) and were not turned into rules." },
@@ -54,6 +41,50 @@
     }
   },
   "$defs": {
+    "exclusions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "categories": { "type": "array", "items": { "$ref": "#/$defs/category" } },
+        "mcc": { "type": "array", "items": { "type": "string", "pattern": "^[0-9]{4}$" } },
+        "keywords": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "fees": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "joining": { "type": ["number", "null"], "minimum": 0 },
+        "annual": { "type": ["number", "null"], "minimum": 0 },
+        "forexMarkupPct": { "type": ["number", "null"], "minimum": 0 },
+        "taxApplicable": { "type": "boolean" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url"],
+      "properties": {
+        "url": { "type": "string", "pattern": "^https://" },
+        "retrievedOn": { "type": ["string", "null"] },
+        "type": { "type": ["string", "null"] }
+      }
+    },
+    "change": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["effectiveFrom", "summary", "source", "confidence"],
+      "description": "Each block present (fees, reward, spendGoals) is the full block from that day on, not a patch.",
+      "properties": {
+        "effectiveFrom": { "type": "string", "format": "date" },
+        "summary": { "type": "string", "minLength": 1, "description": "One plain sentence for the cardholder." },
+        "fees": { "$ref": "#/$defs/fees" },
+        "reward": { "$ref": "#/$defs/reward" },
+        "spendGoals": { "type": "array", "items": { "$ref": "#/$defs/spendGoal" } },
+        "source": { "$ref": "#/$defs/source" },
+        "confidence": { "enum": ["high", "medium", "low"] }
+      }
+    },
     "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
     "period": {
       "enum": ["TRANSACTION", "STATEMENT_CYCLE", "CALENDAR_MONTH", "CALENDAR_QUARTER", "CARD_QUARTER", "CALENDAR_YEAR", "CARD_YEAR", "FIRST_CARD_YEAR"],
@@ -128,6 +159,10 @@
         "id": { "$ref": "#/$defs/slug" },
         "label": { "type": ["string", "null"] },
         "limit": { "type": "number", "minimum": 0 },
+        "limitFromTiers": {
+          "type": "array", "items": { "$ref": "#/$defs/slug" },
+          "description": "The limit is what these tiers earned in the same window, when that is above `limit` (Axis SuperMoney: 3% capped at the 1% cashback, at least 100). They must not share the bucket or take its overflow."
+        },
         "unit": { "enum": ["REWARD", "SPEND"], "description": "REWARD = limit in reward units; SPEND = limit on qualifying spend." },
         "period": { "$ref": "#/$defs/period" }
       }
@@ -141,18 +176,10 @@
         "unitName": { "type": ["string", "null"] },
         "unitValue": { "type": "number", "minimum": 0, "description": "Value of one unit in the card currency (best redemption)." },
         "unitValueRealized": { "type": ["number", "null"], "minimum": 0, "description": "Typical realised value of one unit." },
-        "rounding": { "enum": ["FLOOR_PER_BLOCK", "ROUND_PER_TRANSACTION", "EXACT"] },
+        "rounding": { "enum": ["FLOOR_PER_BLOCK", "ROUND_PER_TRANSACTION", "FLOOR_PER_TRANSACTION", "EXACT"] },
         "tiers": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/tier" }, "description": "Evaluated in order; the first match wins. The last tier should be the base tier with an empty match." },
         "capBuckets": { "type": "array", "items": { "$ref": "#/$defs/capBucket" } },
-        "exclusions": {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "categories": { "type": "array", "items": { "$ref": "#/$defs/category" } },
-            "mcc": { "type": "array", "items": { "type": "string", "pattern": "^[0-9]{4}$" } },
-            "keywords": { "type": "array", "items": { "type": "string" } }
-          }
-        },
+        "exclusions": { "$ref": "#/$defs/exclusions" },
         "calculator": { "type": ["string", "null"], "description": "Name of a code-level calculator for rules this schema cannot express." },
         "notes": { "type": "array", "items": { "type": "string" } }
       }
@@ -168,7 +195,8 @@
         "period": { "$ref": "#/$defs/period" },
         "benefit": { "type": ["string", "null"] },
         "value": { "type": ["number", "null"], "minimum": 0 },
-        "repeatable": { "type": "boolean" }
+        "repeatable": { "type": "boolean" },
+        "exclusions": { "$ref": "#/$defs/exclusions", "description": "Spends that don't count towards this goal, on top of the reward exclusions." }
       }
     }
   }

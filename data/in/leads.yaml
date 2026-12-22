@@ -1,0 +1,119 @@
+# Changes and new cards seen in the news but not yet read on the issuer's own site.
+# Nothing here reaches dist/. Confirm a lead on an issuer page, enter it as an
+# override, a dated change or a card, then delete it from this list.
+- card: "au-zenith-plus"
+  effectiveFrom: 2026-12-01
+  report: "Forex markup drops to 0% and international spends stop earning points."
+  seenAt: https://travelwith.cc/news/devaluations
+  seenOn: 2026-12-22
+  note: "AU refuses automated reading."
+- card: "hdfc-upi-rupay"
+  effectiveFrom: 2027-01-01
+  report: "PayZapp leaves the 3% group and pharmacy joins it."
+  seenAt: https://travelwith.cc/news/devaluations
+  seenOn: 2026-12-22
+  note: "HDFC refuses automated reading."
+- card: "hdfc-bizblack (new here)"
+  effectiveFrom: 2027-01-01
+  report: "₹5,000 voucher becomes ₹4 lakh a quarter; tax and GST 5X fell from 16.67% to 10% on 2026-12-21."
+  seenAt: https://travelwith.cc/news/devaluations
+  seenOn: 2026-12-22
+  note: "Card is not in the dataset. HDFC refuses automated reading."
+- card: "bob-eterna"
+  effectiveFrom: 2027-01-05
+  report: "20,000-point milestone needs ₹8 lakh instead of ₹5 lakh."
+  seenAt: https://cardinsider.com/blog/bobcard-credit-card-changes-january-2027/
+  seenOn: 2026-12-22
+  note: "Issuer notice not found."
+- card: "bob-* (all)"
+  effectiveFrom: 2027-01-05
+  report: "Points only on spends rounded down to ₹100, none on EMI; ₹99 fee and 2,000-point minimum for cashback redemption."
+  seenAt: https://cardinsider.com/blog/bobcard-credit-card-changes-january-2027/
+  seenOn: 2026-12-22
+  note: "Issuer notice not found."
+- card: "axis-magnus-burgundy (new here)"
+  effectiveFrom: 2027-01-01
+  report: "35 to 24 points per ₹200 above ₹1.5 lakh, 40,000 extra points a month at most; fee ₹40,000 from 2027-07-01."
+  seenAt: https://livefromalounge.com/axis-bank-announces-massive-magnus-for-burgundy-devaluation-lower-rewards-reduced-miles-transfers-and-inr-40000-annual-fee-in-2027/
+  seenOn: 2026-12-22
+  note: "Card is not in the dataset."
+- card: "axis-atlas"
+  effectiveFrom: 2027-01-01
+  report: "Lower transfer ratios; annual fee ₹10,000 from 2027-07-01."
+  seenAt: https://www.pickmywork.com/axis-bank-devaluation-2027/
+  seenOn: 2026-12-22
+- card: "axis-vistara, axis-vistara-signature, axis-vistara-infinite"
+  effectiveFrom: 2027-04-01
+  report: "All three cards are discontinued."
+  seenAt: https://travelwith.cc/news/devaluations
+  seenOn: 2026-12-22
+- card: "equitas-selfe, equitas-powermiles"
+  effectiveFrom: 2027-02-01
+  report: "Diamond-tier point value falls from ₹1 to ₹0.50; Selfe base value from ₹0.35 to ₹0.25."
+  seenAt: https://travelwith.cc/news/devaluations
+  seenOn: 2026-12-22
+- card: "yes-marquee"
+  report: "More excluded categories, education among them, since June 2026."
+  seenAt: https://travelwith.cc/news/devaluations
+  seenOn: 2026-12-22
+  note: "Issuer page timed out."
+- card: "idfc-first-ashva"
+  report: "International rate of 5, later 2, points per ₹150; the dataset has 10."
+  seenAt: https://travelwith.cc/news/devaluations
+  seenOn: 2026-12-22
+  note: "Issuer page showed no reward terms."
+- card: "idfc-first-wealth"
+  report: "10 points per ₹200 from the first rupee."
+  seenAt: https://travelwith.cc/news/devaluations
+  seenOn: 2026-12-22
+  note: "Issuer page showed no reward terms."
+- card: "axis-* (several)"
+  report: "Gift card and toll spends stopped earning on 2026-08-28."
+  seenAt: https://livefromalounge.com/axis-bank-announces-massive-magnus-for-burgundy-devaluation-lower-rewards-reduced-miles-transfers-and-inr-40000-annual-fee-in-2027/
+  seenOn: 2026-12-22
+  note: "Which cards is unclear."
+- card: "hdfc-infinia"
+  report: "₹18 lakh a year needed to keep the card."
+  seenAt: https://travelwith.cc/news/devaluations
+  seenOn: 2026-12-22
+  note: "HDFC refuses automated reading."
+- card: "kotak-811-dreamdifferent"
+  report: "Upstream mixes Kotak 811 (₹500 fee, ₹50,000 waiver) with Dream Different (reward points ended 2026-04-01). Kotak's MITC treats them as two cards."
+  seenAt: https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf
+  seenOn: 2026-12-22
+  note: "Needs splitting into two cards."
+- card: "kotak-white-reserve"
+  report: "White Pass milestones at ₹6 lakh and ₹15 lakh since 2026-12-05."
+  seenAt: https://travelwith.cc/news/devaluations
+  seenOn: 2026-12-22
+- card: "axis-olympus"
+  report: "Stored base rate is worth 10% back, which looks too high."
+  seenAt: https://www.axis.bank.in/cards/credit-card
+  seenOn: 2026-12-22
+  note: "Found by checking the data, not from a report."
+- card: "hdfc-pixel-times-move, hdfc-pixel-times-rush (new cards)"
+  effectiveFrom: 2026-12-09
+  report: "Launched 9 December 2026. 5X or 10X on two chosen brand packs, 2 points per ₹200 elsewhere, fees ₹500 and ₹1,000, waived at ₹1 lakh."
+  seenAt: https://thelivenagpur.com/2026/12/09/introducing-indias-first-entertainment-led-credit-card-from-hdfc-bank-times-internet-and-mastercard/
+  seenOn: 2026-12-22
+  note: "Terms are in HDFC's MITC, which refuses automated reading."
+- card: "hdfc-bizfirst, hdfc-bizgrow, hdfc-bizpower (new here)"
+  report: "Listed as launched in November 2026."
+  seenAt: https://ccguru.in/new-credit-cards/
+  seenOn: 2026-12-22
+  note: "HDFC refuses automated reading."
+- card: "kotak-zepto (new card)"
+  report: "₹899 fee, waived at ₹3 lakh. Kotak lists the card but has not published what it earns."
+  seenAt: https://travelwith.cc/cards/kotak-zepto
+  seenOn: 2026-12-22
+  note: "Fee and waiver confirmed in Kotak's MITC."
+- card: "sbi-air-india (upcoming card)"
+  report: "Air India, SBI Card and Visa announced a new card on 28 October 2026. No launch date or terms yet."
+  seenAt: https://www.airindia.com/in/en/newsroom/press-release/air-india-sbi-card-co-branded-credit-card.html
+  seenOn: 2026-12-22
+- card: "dcb-novio (new here)"
+  effectiveFrom: 2027-01-01
+  report: "Fuel waiver ends."
+  seenAt: https://travelwith.cc/news/devaluations
+  seenOn: 2026-12-22
+  note: "Issuer is not in the dataset."

@@ -37,6 +37,31 @@ needsReview: false
 
 New tiers are inserted before `base`, so the fallback stays last.
 
+## Enter an announced change
+
+Add it under `changes` with its start date, in an override or a card file. Don't
+edit the current terms early: spends before that day must keep their old rate.
+
+```yaml
+changes:
+  - effectiveFrom: 2027-01-01
+    summary: "The annual fee waiver needs ₹1.5 lakh of spend a year instead of ₹50,000."
+    confidence: high
+    source: { url: "https://…", retrievedOn: 2026-12-22, type: issuer-mitc }
+    patch:                        # same merge rules as an override
+      spendGoals:
+        - { id: fee-waiver, target: 150000 }
+```
+
+Leave an entry in place after its date has passed: it is how apps price older spends.
+
+Seen it only in the news? Put it in `data/in/leads.yaml` with the link, and move it
+once the issuer's own page or PDF says so. The same goes for a new card. Once its
+terms are published, add it with `status: upcoming` and a `launchDate`.
+
+`verifiedOn` means the card's reward terms were read that day. Leave it alone when
+you only checked one part, such as the fee.
+
 ## Add a card
 
 Create `data/in/cards/<issuer>/<card-id>.yaml` following
@@ -46,6 +71,7 @@ Create `data/in/cards/<issuer>/<card-id>.yaml` following
 
 ```bash
 python scripts/build.py && python -m pytest -q
+python scripts/due.py            # what to check next
 ```
 
 Commit the regenerated `dist/` with your change.

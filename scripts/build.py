@@ -324,12 +324,83 @@ def strip_markers(v):
     return v
 
 
+DATED = ("fees", "reward", "spendGoals")
+
+
+def expand_changes(card: dict, changes: list[dict]) -> list[dict]:
+    """Turns each change's `patch` into the full terms from that date on, so apps never merge.
+
+    A change holds only the blocks it touches; blocks it leaves out carry on as they were."""
+    state = {k: card[k] for k in DATED if k in card}
+    out = []
+    for change in sorted(changes, key=lambda c: str(c.get("effectiveFrom"))):
+        patch = change.get("patch") or {}
+        unknown = set(patch) - set(DATED)
+        if unknown:
+            sys.exit(f"{card['id']}: a change can only patch {', '.join(DATED)}, not {', '.join(sorted(unknown))}")
+        state = merge(state, patch)
+        out.append({**{k: v for k, v in change.items() if k != "patch"}, **{k: state[k] for k in DATED if k in patch}})
+    return out
+
+
 def load_yaml(path: Path):
     with path.open(encoding="utf-8") as fh:
         return json.loads(json.dumps(yaml.safe_load(fh), default=iso))
 
 
 # --------------------------------------------------------------------------- validate
+
+def check_rules(cid: str, reward: dict) -> list[str]:
+    """Ids inside one reward block must point at each other."""
+    errors = []
+    bucket_ids = {b["id"] for b in reward.get("capBuckets", [])}
+    tier_ids = [t["id"] for t in reward.get("tiers", [])]
+    for b in reward.get("capBuckets", []):
+        for t in b.get("limitFromTiers", []):
+            if t not in tier_ids:
+                errors.append(f"{cid}: cap bucket {b['id']} takes its limit from unknown tier {t}")
+    if len(tier_ids) != len(set(tier_ids)):
+        errors.append(f"{cid}: duplicate tier id")
+    for t in reward.get("tiers", []):
+        for b in t.get("capBuckets", []):
+            if b not in bucket_ids:
+                errors.append(f"{cid}: tier {t['id']} uses unknown cap bucket {b}")
+    return errors
+
+
+def check_changes(card: dict) -> list[str]:
+    errors, seen = [], set()
+    for change in card.get("changes", []):
+        cid = f"{card.get('id', '?')} from {change.get('effectiveFrom')}"
+        errors += check_date(cid, change.get("effectiveFrom"))
+        if change.get("effectiveFrom") in seen:
+            errors.append(f"{cid}: two changes on one date, combine them")
+        seen.add(change.get("effectiveFrom"))
+        errors += check_rules(cid, change.get("reward", {}))
+    if card.get("status") == "upcoming" and not card.get("launchDate"):
+        errors.append(f"{card.get('id', '?')}: an upcoming card needs a launchDate (keep it in leads.yaml until one is known)")
+    return errors
+
+
+def check_date(where: str, value) -> list[str]:
+    try:
+        dt.date.fromisoformat(str(value))
+        return []
+    except ValueError:
+        return [f"{where}: {value!r} is not a yyyy-mm-dd date"]
+
+
+def check_leads(leads: list[dict]) -> list[str]:
+    """data/<country>/leads.yaml: reported but not confirmed, so never built into dist/."""
+    errors = []
+    for i, lead in enumerate(leads or []):
+        where = f"leads.yaml #{i + 1} ({lead.get('card', '?')})"
+        errors += [f"{where}: missing {k}" for k in ("card", "report", "seenAt", "seenOn") if not lead.get(k)]
+        errors += check_date(where, lead.get("seenOn"))
+        if lead.get("effectiveFrom"):
+            errors += check_date(where, lead["effectiveFrom"])
+    return errors
+
 
 def validate(cards: list[dict]) -> list[str]:
     schema = json.loads((ROOT / "schema" / "card.schema.json").read_text(encoding="utf-8"))
@@ -342,15 +413,8 @@ def validate(cards: list[dict]) -> list[str]:
         if cid in seen:
             errors.append(f"{cid}: duplicate card id")
         seen.add(cid)
-        reward = c.get("reward", {})
-        bucket_ids = {b["id"] for b in reward.get("capBuckets", [])}
-        tier_ids = [t["id"] for t in reward.get("tiers", [])]
-        if len(tier_ids) != len(set(tier_ids)):
-            errors.append(f"{cid}: duplicate tier id")
-        for t in reward.get("tiers", []):
-            for b in t.get("capBuckets", []):
-                if b not in bucket_ids:
-                    errors.append(f"{cid}: tier {t['id']} uses unknown cap bucket {b}")
+        errors += check_rules(cid, c.get("reward", {}))
+        errors += check_changes(c)
     return errors
 
 
@@ -367,6 +431,8 @@ def build(upstream: str | None) -> tuple[dict, list[str]]:
         d = load_yaml(f)
         if d["id"] in cards:
             sys.exit(f"{f}: {d['id']} exists upstream, use an override instead")
+        if d.get("changes"):
+            d["changes"] = expand_changes(d, d["changes"])
         d.setdefault("origin", {"dataset": "pennywise-card-data", "path": f.relative_to(ROOT).as_posix()})
         cards[d["id"]] = d
 
@@ -375,7 +441,10 @@ def build(upstream: str | None) -> tuple[dict, list[str]]:
         cid = patch.pop("id", f.stem)
         if cid not in cards:
             sys.exit(f"{f}: no card {cid} to override")
+        changes = patch.pop("changes", None)
         merged = merge(cards[cid], patch)
+        if changes:
+            merged["changes"] = expand_changes(merged, changes)
         merged.setdefault("origin", {})["overridden"] = True
         cards[cid] = merged
 
@@ -393,12 +462,17 @@ def build(upstream: str | None) -> tuple[dict, list[str]]:
 
     out = sorted(cards.values(), key=lambda c: (c["issuer"], c["name"]))
     errors = validate(out)
+    leads = ROOT / "data" / "in" / "leads.yaml"
+    if leads.exists():
+        errors += check_leads(load_yaml(leads))
     known = {i["id"] for i in issuers}
     errors += [f"{c['id']}: unknown issuer {c['issuer']}" for c in out if c["issuer"] not in known]
     dataset = {
         "schemaVersion": 1,
         "country": "IN",
         "currency": "INR",
+        # The newest check of any card. Not the build date: the output must not depend on the day.
+        "updatedOn": max(c["verifiedOn"] for c in out),
         "upstream": {"repo": "https://github.com/DrftingWood/credit_cards_india", "commit": commit, "license": "MIT"},
         "issuers": sorted(issuers, key=lambda i: i["id"]),
         "cards": out,
@@ -419,8 +493,11 @@ def report(ds: dict) -> str:
         f"- With spend goals (fee waiver / milestones): {len(goals)}",
         f"- Overridden or hand-authored here: {sum(1 for c in cards if c.get('origin', {}).get('overridden') or c.get('origin', {}).get('dataset') == 'pennywise-card-data')}",
         f"- Need review (terms only in free-text notes): {len(review)}", "",
-        "## Needs review", "",
+        "## Dated changes", "",
     ]
+    lines += [f"- {ch['effectiveFrom']} `{c['id']}`: {ch['summary']}" for ch, c in sorted(
+        ((ch, c) for c in cards for ch in c.get("changes", [])), key=lambda x: (x[0]["effectiveFrom"], x[1]["id"]))]
+    lines += ["", "## Needs review", ""]
     lines += [f"- `{c['id']}` {c['name']}" for c in review]
     return "\n".join(lines) + "\n"
 

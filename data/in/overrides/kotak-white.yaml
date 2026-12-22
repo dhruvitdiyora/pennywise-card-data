@@ -1,0 +1,14 @@
+# Fee waiver from Kotak's MITC (December 2026). Milestones already left out utility, education, wallet, fuel, rent, government and insurance.
+spendGoals:
+  - { id: milestone-1, exclusions: { categories: [utilities, education, wallet-loads, fuel, rent, government, insurance] } }
+changes:
+  - effectiveFrom: 2027-01-10
+    summary: "Rent, wallet, utility, education, railway, toll, gaming, agricultural, contractor and B2B spends stop counting towards the annual fee waiver, and railway, toll, agricultural, contractor and B2B spends towards milestones."
+    confidence: high
+    source: { url: "https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf", retrievedOn: 2026-12-22, type: issuer-mitc }
+    patch:
+      spendGoals:
+        - id: fee-waiver
+          exclusions: { categories: [rent, wallet-loads, utilities, education], keywords: [irctc, indian railways, fastag, toll plaza] }
+        - id: milestone-1
+          exclusions: { categories: [utilities, education, wallet-loads, fuel, rent, government, insurance], keywords: [irctc, indian railways, fastag, toll plaza] }

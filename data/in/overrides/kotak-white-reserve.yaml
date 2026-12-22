@@ -1,0 +1,5 @@
+# Fee and waiver from Kotak's MITC (December 2026). Upstream had ₹3,000 and ₹7.5 lakh.
+fees: { joining: 12500, annual: 12500 }
+spendGoals:
+  - { id: fee-waiver, target: 1000000, value: 12500 }
+source: { url: "https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf", retrievedOn: 2026-12-22, type: issuer-mitc }

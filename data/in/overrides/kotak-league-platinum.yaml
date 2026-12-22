@@ -1,0 +1,13 @@
+# Fee waiver from Kotak's MITC (December 2026). Upstream had no fee and a ₹1.5 lakh waiver.
+fees: { joining: 499, annual: 499 }
+spendGoals:
+  - { id: fee-waiver, target: 50000, value: 499 }
+changes:
+  - effectiveFrom: 2027-01-10
+    summary: "Rent, wallet, utility, education, railway, toll, gaming, agricultural, contractor and B2B spends stop counting towards the annual fee waiver."
+    confidence: high
+    source: { url: "https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf", retrievedOn: 2026-12-22, type: issuer-mitc }
+    patch:
+      spendGoals:
+        - id: fee-waiver
+          exclusions: { categories: [rent, wallet-loads, utilities, education], keywords: [irctc, indian railways, fastag, toll plaza] }

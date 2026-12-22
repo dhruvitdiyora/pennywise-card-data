@@ -1,7 +1,7 @@
-# Not in the upstream dataset. Sources disagree on the cap (some say the ₹500
-# per statement cap was removed from 2026-01-01) and on whether the 3% tier is
-# further limited by what other spends earned. Kept at low confidence until
-# checked against Axis's MITC.
+# Not in the upstream dataset. Read from Axis's own cashback terms PDF. The 3%
+# cashback is capped at what the 1% tier earned in the same statement cycle, or
+# at ₹100 when that is higher; the 1% is uncapped. "All spends below INR 100
+# will not earn any cashback" covers both tiers, so both carry `minTxn`.
 id: axis-supermoney-rupay
 country: IN
 name: Axis Bank SuperMoney RuPay Credit Card
@@ -19,7 +19,7 @@ reward:
   unit: CASHBACK
   unitName: Cashback
   unitValue: 1
-  rounding: EXACT
+  rounding: FLOOR_PER_TRANSACTION
   tiers:
     - id: upi-scan-pay
       label: UPI Scan & Pay via super.money (3%)
@@ -28,28 +28,29 @@ reward:
         channels: [UPI]
         upiApp: super.money
         minTxn: 100
-      capBuckets: [total]
+      capBuckets: [upi-scan-pay-cap]
+      overflow: NONE
     - id: base
       label: Everything else (1%)
       earn: { units: 1, perAmount: 100 }
-      match: {}
-      capBuckets: [total]
+      match: { minTxn: 100 }
   capBuckets:
-    - id: total
-      label: Cashback cap
-      limit: 500
+    - id: upi-scan-pay-cap
+      label: super.money 3% cap
+      limit: 100
+      limitFromTiers: [base]
       unit: REWARD
       period: STATEMENT_CYCLE
   exclusions:
-    categories: [fuel, jewellery, cash-advance, wallet-loads, insurance, education, government, rent, emi]
+    categories: [fuel, jewellery, cash-advance, wallet-loads, insurance, education, government, rent, emi, utilities, gift-cards]
+    keywords: [fastag, toll plaza]
   notes:
-    - "Some sources say the ₹500 per statement cap was removed from 2026-01-01; others still list it."
-    - "One listing says 3% earnings are limited by cashback earned on other spends in the same statement."
-validFrom: 2025-05-23
+    - "Telecom, financial institutions, watch and silverware stores, bridge and road fees earn nothing; Axis goes by merchant code, which an SMS rarely shows."
+    - "3% cashback above the cap is not paid later. Axis keeps it as a surplus for two statements, only to offset refunds and EMI conversions."
 source:
-  url: https://www.business-standard.com/finance/personal-finance/no-annual-fee-3-cashback-axis-bank-super-money-rupay-credit-card-is-here-125052300335_1.html
-  retrievedOn: 2026-11-11
-  type: press
-verifiedOn: 2026-11-11
-confidence: low
-needsReview: true
+  url: https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/axis-bank-supermoney-rupay-credit-card.pdf?sfvrsn=b2de24db_4
+  retrievedOn: 2026-12-22
+  type: issuer-tnc
+verifiedOn: 2026-12-22
+confidence: high
+needsReview: false
